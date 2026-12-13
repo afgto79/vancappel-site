@@ -213,3 +213,26 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .refcard cite{display:block;margin-top:10px;font-size:13px;color:var(--mute);font-style:normal}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .ph img,.hero .in>.wrap>*{animation:none}}
+
+/* repères de confiance, comparatif, prescripteurs */
+.trust{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.trust li{padding:18px 20px 0 0;font-size:15px;color:var(--mute)}
+.trust li+li{padding-left:20px;border-left:1px solid var(--line)}
+@media(max-width:900px){.trust{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:18px}.trust li:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:480px){.trust{grid-template-columns:minmax(0,1fr)}.trust li,.trust li+li{padding-left:0;border-left:0}}
+.diag{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+@media(max-width:900px){.diag{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;font-size:16px;min-width:520px}
+.cmp th,.cmp td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-weight:500;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+.cmp tbody th{font-weight:300;padding-left:0}
+.cmp td{width:24%}
+.cmp td.no{color:#9aa1a7}
+.cmp td.yes{color:var(--ink);font-weight:500}
+.cmp thead th:last-child{color:var(--laiton)}
+.pro{background:#fff;padding:clamp(26px,3vw,44px)}
+.pro h3{font-size:26px;margin-bottom:14px}
+.pro p{color:var(--mute)}
+.exp{align-items:start}
+.exp .lede{margin-top:22px}
