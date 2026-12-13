@@ -246,3 +246,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .casenav{margin-top:48px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:15px}
 .caselist .kind{display:block;margin-bottom:10px;font-family:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .caselist h3 a{text-decoration:none;color:inherit}.caselist h3 a:hover{text-decoration:underline}
+.case dl.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:32px 0 8px;border-top:1px solid rgba(0,0,0,.12)}
+.case dl.facts>div{padding:14px 16px 14px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.case dl.facts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.case dl.facts dd{margin:0;font-size:15px}
+@media(max-width:640px){.case dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
