@@ -251,3 +251,6 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .case dl.facts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
 .case dl.facts dd{margin:0;font-size:15px}
 @media(max-width:640px){.case dl.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* page Golfe (en/gulf.html, ar/index.html) : photo claire, voile renforcé pour la lisibilité */
+.hero.deep::before{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.25) 22%,rgba(0,0,0,.55) 48%,rgba(0,0,0,.88) 100%)}
