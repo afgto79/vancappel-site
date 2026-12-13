@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://vancappel.com/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://vancappel.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://vancappel.com/en/"/></url>
+  <url><loc>https://vancappel.com/en/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://vancappel.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://vancappel.com/en/"/></url>
+  <url><loc>https://vancappel.com/mentions-legales.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://vancappel.com/mentions-legales.html"/><xhtml:link rel="alternate" hreflang="en" href="https://vancappel.com/en/legal-notice.html"/></url>
+  <url><loc>https://vancappel.com/en/legal-notice.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://vancappel.com/mentions-legales.html"/><xhtml:link rel="alternate" hreflang="en" href="https://vancappel.com/en/legal-notice.html"/></url>
+  <url><loc>https://vancappel.com/llms.txt</loc></url>
+</urlset>

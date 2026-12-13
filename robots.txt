@@ -1,2 +1,5 @@
+# Moteurs de recherche et agents IA bienvenus
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://vancappel.com/sitemap.xml

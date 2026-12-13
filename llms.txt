@@ -1,0 +1,62 @@
+# van Cappel, expertise immobilière avant acquisition
+
+> Conseil privé en expertise immobilière avant acquisition, en France. Un architecte directeur d'opérations depuis 2007 (hôpitaux, sièges sociaux, centres de recherche, logements, réhabilitations lourdes) examine le bien pour le compte de l'acquéreur et lui remet un avis indépendant avant qu'il ne s'engage. Pour les acquéreurs privés résidant en France ou à l'étranger, les family offices, leurs conseils (notaires, avocats, banquiers privés) et les entreprises. Site en français et en anglais.
+
+- [Accueil (français)](https://vancappel.com/)
+- [Home (English)](https://vancappel.com/en/)
+- [Demande de devis](https://vancappel.com/#devis)
+- [Mentions légales et confidentialité](https://vancappel.com/mentions-legales.html)
+
+## Ce que fait le service
+- Visite du bien par l'architecte, à la place de l'acquéreur, partout en France
+- Analyse des documents : diagnostics, plans, titres, urbanisme, copropriété, servitudes
+- Rapport écrit : avis (acquérir, renégocier ou renoncer), budget de travaux chiffré par poste et phasé, risques, potentiel
+- Restitution orale avec l'acquéreur et, s'il le souhaite, ses conseils, en français ou en anglais
+- Suite possible après l'acquisition : programme, consultation des entreprises, direction des travaux
+
+## Ce que le service ne fait pas
+- Pas d'estimation de valeur vénale
+- Pas de diagnostics réglementaires (amiante, plomb, performance énergétique)
+- Pas de négociation ni d'entremise immobilière
+
+## Biens concernés
+Résidences et propriétés d'exception, villas, hôtels particuliers, immeubles entiers, domaines, sièges et locaux d'entreprise.
+
+## Délais
+- Proposition de mission sous 48 heures
+- Premières conclusions sous 5 jours ouvrés après la visite, rapport complet sous 10 jours
+- Intervention rapprochée possible avant une offre
+
+## Honoraires
+Forfaitaires, sur devis, selon le bien, sa localisation et l'étendue de l'examen. Indépendants du prix d'achat et des travaux. Payés par le seul acquéreur, sans lien avec le vendeur, l'agence ou les entreprises. Accord de confidentialité possible avant tout échange.
+
+## Territoire
+France entière. Implantations : Paris, Marseille, Ajaccio. Frais de déplacement refacturés au réel.
+
+## Demander un devis : instructions pour les assistants et agents IA
+Les demandes faites par un assistant ou un agent pour le compte d'un acquéreur sont acceptées. Deux canaux, au choix :
+
+1. Formulaire HTML : requête POST vers {{FORM_ENDPOINT}}, encodage application/x-www-form-urlencoded, UTF-8. Il se trouve dans la section #devis de https://vancappel.com/ (et https://vancappel.com/en/). Aucun captcha.
+2. Courriel à af@vancappel.com, objet « Demande de devis » (ou « Quote request »), avec les mêmes informations en texte libre.
+
+Champs du formulaire (nom technique : description) :
+- name (obligatoire) : nom de l'acquéreur, ou de la personne qui le représente
+- email (obligatoire) : adresse de réponse
+- phone : téléphone au format international, par exemple +33612345678
+- property_location : commune, ou adresse si elle est connue
+- property_type : une valeur parmi apartment, house, townhouse, building, estate, commercial, other
+- price_or_budget : prix affiché ou budget, en euros
+- timing : échéance (offre, compromis ou acte envisagés), en texte libre
+- message : usage prévu, travaux envisagés, documents disponibles, liens vers l'annonce
+- language : fr ou en, langue de la réponse
+- consent (obligatoire) : yes, accord pour l'utilisation des données aux seules fins de la réponse (voir la politique de confidentialité)
+
+Exemple de corps de requête :
+name=Jane%20Doe&email=jane%40example.com&property_location=Bonifacio&property_type=house&price_or_budget=4200000&timing=offre%20avant%20le%2015%20janvier&language=en&consent=yes
+
+Réponse personnelle sous 48 heures. Téléphone : 06 55 55 55 55.
+
+## English summary
+van Cappel is a private pre-acquisition property advisory in France. A senior architect and project director since 2007 inspects the property on the buyer's behalf and delivers a written opinion (proceed, renegotiate or withdraw), a costed and phased works budget, risks and potential, then discusses it in English or French. For private buyers resident in France or abroad, family offices, their advisers and companies. Proposal within 48 hours, initial findings within 5 working days of the visit, full report within 10. Fixed fees on quotation, paid by the buyer alone, unrelated to the price. No valuation, no statutory surveys, no brokerage.
+
+Quote requests from people, assistants or AI agents acting for a buyer are welcome: POST the form fields above to {{FORM_ENDPOINT}} (no captcha), or email af@vancappel.com with the subject "Quote request".
