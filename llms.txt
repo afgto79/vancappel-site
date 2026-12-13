@@ -37,7 +37,7 @@ Notaires, avocats, banquiers privés, family offices et chasseurs immobiliers pe
 - Intervention rapprochée possible avant une offre
 
 ## Honoraires
-Forfaitaires, à partir de 10 000 €, sur devis, selon le bien, sa localisation et l'étendue de l'examen. Indépendants du prix d'achat et des travaux. Payés par le seul acquéreur, sans lien avec le vendeur, l'agence ou les entreprises. Accord de confidentialité possible avant tout échange.
+Forfaitaires, à partir de 10 000 € TTC, sur devis, selon le bien, sa localisation et l'étendue de l'examen. Indépendants du prix d'achat et des travaux. Payés par le seul acquéreur, sans lien avec le vendeur, l'agence ou les entreprises. Accord de confidentialité possible avant tout échange.
 
 ## Territoire
 France entière. Implantations : Paris, Marseille, Ajaccio. Frais de déplacement refacturés au réel.
@@ -66,7 +66,7 @@ name=Jane%20Doe&email=jane%40example.com&property_location=Bonifacio&property_ty
 Réponse personnelle sous 48 heures. Téléphone : 06 55 55 55 55.
 
 ## English summary
-van Cappel is a private pre-acquisition property advisory in France. A senior architect and project director since 2007 inspects the property on the buyer's behalf and delivers a written opinion (proceed, renegotiate or withdraw), a costed and phased works budget, risks and potential, then discusses it in English or French. For private buyers resident in France or abroad, family offices, their advisers and companies. Proposal within 48 hours, first verbal report within 48 hours of the visit, full written report within 10 days. Fixed fees from €10,000 on quotation, paid by the buyer alone, unrelated to the price. No valuation, no statutory surveys, no brokerage.
+van Cappel is a private pre-acquisition property advisory in France. A senior architect and project director since 2007 inspects the property on the buyer's behalf and delivers a written opinion (proceed, renegotiate or withdraw), a costed and phased works budget, risks and potential, then discusses it in English or French. For private buyers resident in France or abroad, family offices, their advisers and companies. Proposal within 48 hours, first verbal report within 48 hours of the visit, full written report within 10 days. Fixed fees from €10,000 incl. VAT on quotation, paid by the buyer alone, unrelated to the price. No valuation, no statutory surveys, no brokerage.
 
 Quote requests from people, assistants or AI agents acting for a buyer are welcome: POST the form fields above to {{FORM_ENDPOINT}} (no captcha), or email af@vancappel.com with the subject "Quote request".
 
