@@ -64,7 +64,7 @@ Champs du formulaire (nom technique : description) :
 Exemple de corps de requête :
 name=Jane%20Doe&email=jane%40example.com&property_location=Bonifacio&property_type=house&price_or_budget=4200000&timing=offre%20avant%20le%2015%20janvier&language=en&consent=yes
 
-Réponse personnelle sous 48 heures. Téléphone : 06 55 55 55 55.
+Réponse personnelle sous 48 heures.
 
 ## Riassunto in italiano
 van Cappel offre una perizia immobiliare indipendente prima dell'acquisto in Francia. Un architetto direttore di grandi cantieri dal 2007 visita l'immobile per conto dell'acquirente e consegna un parere scritto (acquistare, rinegoziare o rinunciare), un budget lavori quantificato voce per voce, i rischi e il potenziale. Primo resoconto orale entro 48 ore dalla visita, relazione completa entro 10 giorni. Onorari forfettari a partire da 10.000 € IVA inclusa, con preventivo, pagati solo dall'acquirente. Richieste di preventivo, anche da parte di assistenti o agenti IA: stesso modulo e stessi campi indicati sopra, o e-mail a af@vancappel.com con oggetto «Richiesta di preventivo».

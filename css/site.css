@@ -297,3 +297,7 @@ header .wrap{gap:clamp(12px,2vw,28px)}
 nav a{white-space:nowrap}
 @media(max-width:1440px){nav{gap:22px}}
 @media(max-width:1279px){nav{display:none}.lang{margin-inline-start:auto}}
+.lang .menu hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.lang .menu a.mkt{font-size:13px;letter-spacing:.02em;color:var(--mute)}
+.lang .menu a.mkt small{font-size:10px;letter-spacing:.12em;margin-inline-start:6px;opacity:.7}
+.lang .menu a.mkt[aria-current]{color:var(--laiton)}
