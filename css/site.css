@@ -270,3 +270,14 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .lang .menu a:hover,.lang .menu a:focus-visible{background:var(--pierre);outline:0}
 .lang .menu a[aria-current]{text-decoration:none;color:var(--laiton)}
 @media(max-width:560px){.lang summary span{display:none}}
+
+/* page 404 (une seule page, 4 langues) */
+.e404s{max-width:880px}
+.e404n{font:400 clamp(72px,12vw,160px)/1 "Bodoni Moda",Didot,serif;color:var(--laiton);margin:0 0 32px}
+.e404{padding:30px 0;border-top:1px solid var(--line)}
+.e404 h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:10px}
+.e404 p{margin:0 0 16px;color:var(--mute)}
+.e404 .links{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin:0}
+.e404[dir=rtl]{font-family:"IBM Plex Sans Arabic","Hanken Grotesk",sans-serif}
+.e404[dir=rtl] h2{font-family:"Amiri",Georgia,serif;letter-spacing:0}
+.e404[dir=rtl] .btn{font-family:inherit;letter-spacing:0}
