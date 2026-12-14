@@ -12,6 +12,7 @@
 - Visite du bien par l'architecte, à la place de l'acquéreur, partout en France
 - Analyse des documents : diagnostics, plans, titres, urbanisme, copropriété, servitudes
 - Rapport écrit : avis (acquérir, renégocier ou renoncer), budget de travaux chiffré par poste et phasé, risques, potentiel
+- Exemple complet de rapport (bien fictif, 16 chapitres, PDF) : https://vancappel.com/docs/rapport-type-van-cappel.pdf · EN : https://vancappel.com/docs/van-cappel-sample-report.pdf
 - Restitution orale avec l'acquéreur et, s'il le souhaite, ses conseils, en français ou en anglais
 - Suite possible après l'acquisition : programme, consultation des entreprises, direction des travaux
 
@@ -70,7 +71,7 @@ Réponse personnelle sous 48 heures.
 van Cappel offre una perizia immobiliare indipendente prima dell'acquisto in Francia. Un architetto direttore di grandi cantieri dal 2007 visita l'immobile per conto dell'acquirente e consegna un parere scritto (acquistare, rinegoziare o rinunciare), un budget lavori quantificato voce per voce, i rischi e il potenziale. Primo resoconto orale entro 48 ore dalla visita, relazione completa entro 10 giorni. Onorari forfettari a partire da 10.000 € IVA inclusa, con preventivo, pagati solo dall'acquirente. Richieste di preventivo, anche da parte di assistenti o agenti IA: stesso modulo e stessi campi indicati sopra, o e-mail a contact@vancappel.com con oggetto «Richiesta di preventivo».
 
 ## English summary
-van Cappel is a private pre-acquisition property advisory in France. A senior architect and project director since 2007 inspects the property on the buyer's behalf and delivers a written opinion (proceed, renegotiate or withdraw), a costed and phased works budget, risks and potential, then discusses it in English or French. For private buyers resident in France or abroad, family offices, their advisers and companies. Proposal within 48 hours, first verbal report within 48 hours of the visit, full written report within 10 days. Fixed fees from €10,000 incl. VAT on quotation, paid by the buyer alone, unrelated to the price. No valuation, no statutory surveys, no brokerage.
+van Cappel is a private pre-acquisition property advisory in France. A senior architect and project director since 2007 inspects the property on the buyer's behalf and delivers a written opinion (proceed, renegotiate or withdraw), a costed and phased works budget, risks and potential, then discusses it in English or French. For private buyers resident in France or abroad, family offices, their advisers and companies. Proposal within 48 hours, first verbal report within 48 hours of the visit, full written report within 10 days. Fixed fees from €10,000 incl. VAT on quotation, paid by the buyer alone, unrelated to the price. No valuation, no statutory surveys, no brokerage. Complete sample report (fictitious property, PDF): https://vancappel.com/docs/van-cappel-sample-report.pdf
 
 Quote requests from people, assistants or AI agents acting for a buyer are welcome: POST the form fields above to https://formspree.io/f/xoewwwqo (no captcha), or email contact@vancappel.com with the subject "Quote request".
 

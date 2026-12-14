@@ -311,3 +311,7 @@ nav a{white-space:nowrap}
 .hero .acts .btn.solid{flex:none;white-space:nowrap}
 .hero .acts .alt{flex:0 1 auto;padding:0 20px}
 @media(max-width:560px){.hero .acts .alt{flex:1 1 0;padding:0 12px}}
+
+/* lien vers le rapport type PDF */
+.pdf{margin:14px 0 0;font-size:15px}.pdf a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}.pdf a::after{content:" \2197"}.pdf span{display:block;font-size:13px;opacity:.7;margin-top:2px}
+[dir=rtl] .pdf a::after{content:" \2196"}
