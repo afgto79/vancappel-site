@@ -96,4 +96,6 @@ Dix affaires réelles (décisions de justice françaises, presse américaine) il
 ## Buyers from the Gulf and the Middle East
 Dedicated page for private buyers, family offices and advisers from the GCC: same service, delivered at a distance, in English or French, through the buyer's representatives if preferred, with a confidentiality agreement on request. WhatsApp contact available.
 - [Gulf & Middle East (English)](https://vancappel.com/en/gulf.html)
+- [الخليج والشرق الأوسط (العربية)](https://vancappel.com/ar/)
+- [دراسات حالة (العربية)](https://vancappel.com/ar/cases.html)
 <!-- golfe:end -->
