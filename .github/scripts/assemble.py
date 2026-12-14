@@ -144,6 +144,8 @@ def main(pub, vault, out):
         lang = lm.group(1) if lm and lm.group(1) in LANGS else lang_of(rel)
         alts = dict(re.findall(r'<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)"', text))
         group = alts.get("x-default") or alts.get("fr") or url_of(rel)
+        if rel in reserve:  # le manifeste est public : aucun titre de page en réserve (qui peut nommer une personne)
+            title = "Page en réserve"
         inventory.append(dict(path=rel, url=url_of(rel), lang=lang, title=title, group=group,
                               reserve=rel in reserve, withdrawn=rel in withdrawn))
 
@@ -165,6 +167,9 @@ def main(pub, vault, out):
         for p in withdrawn:
             # éléments simples marqués data-gate="chemin" (lien de menu, de pied de page...)
             new = re.sub(r'<(a|li|span|div|p)\b[^>]*\bdata-gate="%s"[^>]*>.*?</\1>' % re.escape(p), "", new, flags=re.S)
+        # éléments data-gate dont la cible est en ligne : retirer l'attribut hidden posé par le build
+        new = re.sub(r'<(a|li|span|div|p)\b([^>]*\bdata-gate="([^"]+)"[^>]*)>',
+                     lambda m: m.group(0) if m.group(3) in withdrawn else "<%s%s>" % (m.group(1), re.sub(r"\s+hidden(?:=\"[^\"]*\")?(?=[\s>/]|$)", "", m.group(2))), new)
         if rel in reserve and site_noindex:
             new = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', new)
         if new != text:

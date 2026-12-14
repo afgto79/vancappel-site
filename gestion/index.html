@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion · van Cappel</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a30;--mute:#6d6860;--line:#e2dcd2;--bg:#f6f3ee;--card:#fff;--stone:#a8977f;--ok:#2f6b4f;--off:#a2532f;--chart:#4a6572}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 'Hanken Grotesk',system-ui,sans-serif}
+a{color:inherit}
+header{display:flex;align-items:center;gap:24px;padding:18px 4vw;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+.mark{display:flex;flex-direction:column;text-decoration:none}
+.mark b{font:500 22px/1 'Bodoni Moda',serif}
+.mark small{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+nav{display:flex;gap:4px;margin-left:12px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;font:500 14px 'Hanken Grotesk';color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.sp{flex:1}
+.who{font-size:13px;color:var(--mute)}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:9px 16px;font:500 13px 'Hanken Grotesk';letter-spacing:.04em;cursor:pointer;border-radius:2px}
+.btn.ghost{background:none;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+main{padding:28px 4vw 60px;max-width:1280px;margin:0 auto}
+h1{font:400 30px/1.2 'Bodoni Moda',serif;margin-bottom:6px}
+h2{font:500 13px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:34px 0 12px}
+.sub{color:var(--mute);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:2px}
+#login{max-width:460px;margin:9vh auto}
+#login label{display:block;font-size:13px;color:var(--mute);margin:18px 0 6px}
+#login input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);font:15px 'Hanken Grotesk';background:#fdfcfa}
+#login .row{display:flex;align-items:center;gap:8px;margin:14px 0 20px;font-size:14px}
+.err{color:var(--off);font-size:14px;margin-top:12px;min-height:1em}
+.help{font-size:13px;color:var(--mute);margin-top:18px;line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.tile .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tile .v{font:400 30px/1.2 'Bodoni Moda',serif;margin-top:6px}
+.tile .d{font-size:12.5px;color:var(--mute);margin-top:2px}
+.up{color:var(--ok)}.down{color:var(--off)}
+.seg{display:inline-flex;border:1px solid var(--line);background:var(--card)}
+.seg button{border:0;background:none;padding:7px 13px;font:500 13px 'Hanken Grotesk';cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--mute);text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid #efe9e0;vertical-align:middle}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;background:#e9e3d9;margin-top:4px}.bar i{display:block;height:100%;background:var(--chart)}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+svg text{font:11px 'Hanken Grotesk';fill:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{font-size:13.5px;border:1px solid var(--line);background:var(--card);padding:7px 12px;text-decoration:none}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+.toolbar input{padding:8px 10px;border:1px solid var(--line);font:14px 'Hanken Grotesk';min-width:240px}
+.pages td.l{text-align:center;width:92px}
+.pages td.t{max-width:520px}
+.pages td.t small{display:block;color:var(--mute);font-size:12px}
+.tg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fdfcfa;padding:4px 8px 4px 5px;cursor:pointer;font:500 12px 'Hanken Grotesk';border-radius:14px;white-space:nowrap}
+.tg i{width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.tg.off{color:var(--off)}.tg.off i{background:var(--off)}
+.tg.chg{outline:2px solid var(--stone);outline-offset:1px}
+.tg span{min-width:46px;text-align:left}
+.res{font-size:11px;color:var(--stone);letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
+.status{font-size:14px;color:var(--mute)}
+.status b{color:var(--ink);font-weight:500}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:700px){header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="../"><b>van Cappel</b><small>Gestion du site</small></a>
+  <nav id="tabs" hidden><button data-tab="stats" aria-selected="true">Statistiques</button><button data-tab="pages" aria-selected="false">Pages</button></nav>
+  <span class="sp"></span>
+  <span class="who" id="who"></span>
+  <button class="btn ghost" id="copykey" hidden title="Copie la clé d'accès dans le presse-papiers, pour l'enregistrer dans un gestionnaire de mots de passe ou se connecter sur un autre appareil">Copier ma clé</button>
+  <button class="btn ghost" id="logout" hidden>Se déconnecter</button>
+</header>
+
+<main>
+<section id="login" class="card" hidden>
+  <h1>Connexion</h1>
+  <p class="sub">Espace réservé à l'administrateur du site.</p>
+  <form id="lf">
+    <label for="key">Clé d'accès</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <div class="row"><input type="checkbox" id="remember" checked><label for="remember" style="margin:0;color:var(--ink)">Rester connecté sur cet appareil</label></div>
+    <button class="btn" type="submit">Se connecter</button>
+    <div class="err" id="lerr"></div>
+  </form>
+  <p class="help">La clé d'accès est un jeton GitHub personnel du compte afgto79, limité aux dépôts du site. Elle ne quitte jamais ce navigateur, sauf vers GitHub. Sans elle, cette page n'affiche rien et ne peut rien modifier.</p>
+</section>
+
+<section id="stats" hidden>
+  <div class="toolbar">
+    <div><h1>Statistiques</h1><div class="status" id="sgen"></div></div>
+    <span class="sp"></span>
+    <div class="seg" id="range"><button data-r="24h">24 h</button><button data-r="7j" aria-pressed="true">7 jours</button><button data-r="30j">30 jours</button><button data-r="90j">90 jours</button></div>
+    <button class="btn ghost" id="refresh">Actualiser</button>
+  </div>
+  <div id="noidx"></div>
+  <div class="tiles" id="tiles"></div>
+  <h2>Pages vues par jour · 30 jours (Umami)</h2>
+  <div class="card" id="daily"></div>
+  <div class="grid2">
+    <div><h2>Provenance des visites · 30 jours</h2><div class="card" id="events"></div></div>
+    <div><h2>Pages les plus vues · 30 jours</h2><div class="card" id="toppages"></div></div>
+    <div><h2>Sites référents · 30 jours</h2><div class="card" id="refs"></div></div>
+    <div><h2>Pays · 30 jours</h2><div class="card" id="countries"></div></div>
+    <div><h2>Bing · clics et impressions</h2><div class="card" id="bing"></div></div>
+    <div><h2>Google Search Console</h2><div class="card" id="gsc"></div></div>
+  </div>
+  <h2>Tableaux de bord complets</h2>
+  <div class="links">
+    <a href="https://cloud.umami.is/websites/b31650f4-bd01-45ea-9595-7e5b8535c47a" target="_blank" rel="noopener">Umami</a>
+    <a href="https://search.google.com/search-console?resource_id=sc-domain:vancappel.com" target="_blank" rel="noopener">Google Search Console</a>
+    <a href="https://www.bing.com/webmasters/home?siteUrl=https://vancappel.com/" target="_blank" rel="noopener">Bing Webmaster Tools</a>
+    <a href="https://www.bing.com/webmasters/aiperformance?siteUrl=https://vancappel.com/" target="_blank" rel="noopener">Bing · AI Performance</a>
+    <a href="https://formspree.io/forms" target="_blank" rel="noopener">Formspree (demandes de devis)</a>
+  </div>
+</section>
+
+<section id="pages" hidden>
+  <div class="toolbar">
+    <div><h1>Pages en ligne</h1><div class="status" id="dstat"></div></div>
+    <span class="sp"></span>
+    <input id="filter" type="search" placeholder="Filtrer les pages">
+    <button class="btn ghost" id="discard" disabled>Annuler</button>
+    <button class="btn" id="publish" disabled>Publier les changements</button>
+  </div>
+  <p class="sub">Une page « en retrait » est remplacée, à la même adresse, par une page d'attente dans sa langue, et retirée du plan du site et des liens de langue. Elle revient telle quelle quand vous la remettez en ligne. Chaque publication prend une à deux minutes.</p>
+  <div class="card"><table class="pages"><thead><tr><th>Page</th><th style="text-align:center">FR</th><th style="text-align:center">EN</th><th style="text-align:center">IT</th><th style="text-align:center">AR</th></tr></thead><tbody id="ptb"></tbody></table></div>
+  <p class="note">Les pages marquées « réserve » ne sont pas dans le dépôt public : elles restent invisibles, même dans le code source, tant qu'elles sont en retrait.</p>
+</section>
+</main>
+
+<script>
+(() => {
+const OWNER = "afgto79", SITE_REPO = "vancappel-site", ADMIN_REPO = "vancappel-admin";
+const API = "https://api.github.com";
+const LANGS = ["fr", "en", "it", "ar"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => new Intl.NumberFormat("fr-FR").format(Math.round(n || 0));
+let token = localStorage.getItem("vc_key") || sessionStorage.getItem("vc_key");
+let status = null, statusSha = null, manifest = null, draft = null, stats = null, range = "7j";
+
+async function gh(path, opt = {}) {
+  const r = await fetch(API + path, {...opt, headers: {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.headers || {})}});
+  if (!r.ok) { const e = new Error(r.status + " " + (await r.text()).slice(0, 200)); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const b64e = s => { const b = new TextEncoder().encode(s); let x = ""; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
+async function readFile(repo, path) { const f = await gh(`/repos/${OWNER}/${repo}/contents/${path}`); return {text: b64d(f.content), sha: f.sha}; }
+
+function show(id) { for (const s of ["login", "stats", "pages"]) $("#" + s).hidden = s !== id; document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id)); }
+
+async function login(key, remember) {
+  token = key;
+  const u = await gh("/user").catch(e => { throw new Error(e.status === 401 ? "Clé d'accès refusée par GitHub." : "Connexion impossible : " + e.message); });
+  if (u.login !== OWNER) throw new Error("Cette clé n'appartient pas au compte administrateur.");
+  await gh(`/repos/${OWNER}/${ADMIN_REPO}`).catch(() => { throw new Error("Cette clé n'a pas accès au dépôt privé du site."); });
+  (remember ? localStorage : sessionStorage).setItem("vc_key", key);
+  $("#who").textContent = "Connecté : " + u.login;
+}
+function logout() { localStorage.removeItem("vc_key"); sessionStorage.removeItem("vc_key"); token = null; location.reload(); }
+
+/* ------------------------------------------------------------ statistiques */
+function delta(cur, prev, inverse) {
+  if (!prev) return cur ? '<span class="d">nouveau</span>' : '<span class="d">&nbsp;</span>';
+  const p = (cur - prev) / prev * 100, good = inverse ? p < 0 : p > 0;
+  return `<span class="d"><span class="${p === 0 ? "" : good ? "up" : "down"}">${p > 0 ? "+" : ""}${Math.round(p)} %</span> vs période précédente</span>`;
+}
+function dur(s) { s = Math.round(s); return s >= 60 ? Math.floor(s / 60) + " min " + String(s % 60).padStart(2, "0") : s + " s"; }
+function list(el, rows, label) {
+  if (!rows || rows.error) { $(el).innerHTML = `<div class="empty">${rows && rows.error ? "Indisponible : " + esc(rows.error) : "Aucune donnée."}</div>`; return; }
+  if (!rows.length) { $(el).innerHTML = '<div class="empty">Aucune donnée sur la période.</div>'; return; }
+  const max = Math.max(...rows.map(r => r.y));
+  $(el).innerHTML = `<table><tbody>${rows.map(r => `<tr><td>${esc(label ? label(r.x) : r.x || "(direct)")}<div class="bar"><i style="width:${(r.y / max * 100).toFixed(1)}%"></i></div></td><td class="n">${fmt(r.y)}</td></tr>`).join("")}</tbody></table>`;
+}
+const COUNTRY = new Intl.DisplayNames(["fr"], {type: "region"});
+function chart(el, series) {
+  if (!series || !series.length) { $(el).innerHTML = '<div class="empty">Aucune donnée sur la période.</div>'; return; }
+  const W = 1000, H = 180, pad = 26, n = series.length, max = Math.max(1, ...series.map(p => p.y));
+  const bw = (W - pad) / n;
+  const bars = series.map((p, i) => { const h = (p.y / max) * (H - 30); const d = new Date(p.x); return `<rect x="${pad + i * bw + 1}" y="${H - 18 - h}" width="${Math.max(1, bw - 3)}" height="${h}" fill="var(--chart)"><title>${d.toLocaleDateString("fr-FR", {day: "numeric", month: "short"})} : ${fmt(p.y)} pages vues</title></rect>`; }).join("");
+  const ticks = series.map((p, i) => i % 5 === 0 ? `<text x="${pad + i * bw + bw / 2}" y="${H - 4}" text-anchor="middle">${new Date(p.x).toLocaleDateString("fr-FR", {day: "numeric", month: "short"})}</text>` : "").join("");
+  $(el).innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Pages vues par jour"><text x="0" y="12">${fmt(max)}</text><line x1="${pad}" x2="${W}" y1="${H - 18}" y2="${H - 18}" stroke="var(--line)"/>${bars}${ticks}</svg>`;
+}
+function fill30(rows) { // complète les jours sans visite
+  const m = new Map((rows || []).map(r => [String(r.x).slice(0, 10), r.y])); const out = [];
+  for (let i = 29; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5); const k = d.toLocaleDateString("sv-SE", {timeZone: "Europe/Paris"}); out.push({x: k + "T12:00:00", y: m.get(k) || 0}); }
+  return out;
+}
+function renderStats() {
+  if (!stats) return;
+  const g = new Date(stats.generated);
+  $("#sgen").innerHTML = `Données du <b>${g.toLocaleString("fr-FR", {dateStyle: "long", timeStyle: "short"})}</b> · mises à jour automatiquement trois fois par jour`;
+  $("#noidx").innerHTML = manifest && manifest.site_noindex ? '<p class="sub">Le site est encore en <b>noindex</b> : les moteurs ne l\'indexent pas, Google et Bing n\'ont donc pas encore de données.</p>' : "";
+  const u = stats.umami || {};
+  if (u.error || !u.ranges) { $("#tiles").innerHTML = `<div class="empty">Umami indisponible : ${esc(u.error || "pas de données")}</div>`; }
+  else {
+    const {cur, prev} = u.ranges[range];
+    const br = v => v.visits ? v.bounces / v.visits * 100 : 0, avg = v => v.visits ? v.totaltime / v.visits : 0;
+    $("#tiles").innerHTML = [
+      ["Visiteurs", fmt(cur.visitors), delta(cur.visitors, prev.visitors)],
+      ["Visites", fmt(cur.visits), delta(cur.visits, prev.visits)],
+      ["Pages vues", fmt(cur.pageviews), delta(cur.pageviews, prev.pageviews)],
+      ["Rebond", Math.round(br(cur)) + " %", delta(br(cur), br(prev), true)],
+      ["Durée moyenne", dur(avg(cur)), delta(avg(cur), avg(prev))],
+    ].map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${d}</div>`).join("");
+    chart("#daily", fill30(u.daily && u.daily.pageviews));
+    const t = u.top30 || {};
+    const ev = Array.isArray(t.events) ? t.events.filter(r => String(r.x).startsWith("Arrivée")).map(r => ({x: String(r.x).replace(/^Arrivée\s*·\s*/, ""), y: r.y})) : t.events;
+    list("#events", ev);
+    list("#toppages", t.pages);
+    list("#refs", t.referrers);
+    list("#countries", t.countries, x => { try { return COUNTRY.of(x); } catch { return x; } });
+  }
+  const b = stats.bing || {};
+  if (b.error) $("#bing").innerHTML = `<div class="empty">${esc(b.error)}</div>`;
+  else {
+    const tr = b.traffic || [], c = tr.reduce((a, r) => a + r.clicks, 0), im = tr.reduce((a, r) => a + r.impressions, 0);
+    $("#bing").innerHTML = `<div class="tiles"><div class="tile"><div class="k">Clics</div><div class="v">${fmt(c)}</div><span class="d">${tr.length ? "depuis le " + new Date(tr[0].date).toLocaleDateString("fr-FR") : "aucune donnée"}</span></div><div class="tile"><div class="k">Impressions</div><div class="v">${fmt(im)}</div></div></div>` +
+      (b.queries && b.queries.length ? `<table style="margin-top:12px"><thead><tr><th>Requête</th><th style="text-align:right">Impr.</th><th style="text-align:right">Clics</th></tr></thead><tbody>${b.queries.map(q => `<tr><td>${esc(q.q)}</td><td class="n">${fmt(q.impressions)}</td><td class="n">${fmt(q.clicks)}</td></tr>`).join("")}</tbody></table>` : `<div class="empty" style="margin-top:10px">${esc(b.traffic_error || b.queries_error || "Pas encore de requêtes.")}</div>`);
+  }
+  $("#gsc").innerHTML = (stats.gsc && !stats.gsc.error) ? "" : '<div class="empty">Les données Google s\'affichent dans Search Console (lien ci-dessous). Elles apparaîtront une fois le noindex levé et le plan du site soumis.</div>';
+}
+async function loadStats() {
+  try { stats = JSON.parse((await readFile(ADMIN_REPO, "stats/latest.json")).text); }
+  catch (e) { stats = null; $("#sgen").textContent = e.status === 404 ? "Aucune collecte pour l'instant : cliquez sur Actualiser." : "Lecture impossible : " + e.message; }
+  renderStats();
+}
+async function refreshStats() {
+  const btn = $("#refresh"); btn.disabled = true; btn.textContent = "Collecte en cours…";
+  try {
+    const before = Date.now();
+    await gh(`/repos/${OWNER}/${ADMIN_REPO}/actions/workflows/stats.yml/dispatches`, {method: "POST", body: JSON.stringify({ref: "main"})});
+    for (let i = 0; i < 40; i++) {
+      await new Promise(r => setTimeout(r, 6000));
+      const runs = await gh(`/repos/${OWNER}/${ADMIN_REPO}/actions/workflows/stats.yml/runs?per_page=1`);
+      const run = runs.workflow_runs[0];
+      if (run && new Date(run.created_at).getTime() > before - 60000 && run.status === "completed") { await loadStats(); break; }
+    }
+  } catch (e) { $("#sgen").textContent = "Actualisation impossible : " + e.message; }
+  btn.disabled = false; btn.textContent = "Actualiser";
+}
+
+/* ------------------------------------------------------------ pages */
+const SECTION = p => /^(index\.html|(en|it|ar)\/index\.html)$/.test(p) ? 0 : /situations-concretes|precedents|situazioni|cases\.html/.test(p) ? 1 : /gulf/.test(p) ? 2 : /qui-sommes|about|chi-siamo/.test(p) ? 3 : /references/.test(p) ? 4 : /mentions|legal|note-legali/.test(p) ? 9 : 5;
+function isOnline(st, page) { return page.reserve ? (st.reserve_online || []).includes(page.path) : !(st.withdrawn || []).includes(page.path); }
+function setOnline(st, page, on) {
+  const key = page.reserve ? "reserve_online" : "withdrawn", arr = new Set(st[key] || []);
+  if (page.reserve ? on : !on) arr.add(page.path); else arr.delete(page.path);
+  st[key] = [...arr].sort();
+}
+function changes() { let n = 0; for (const p of manifest.pages) if (isOnline(status, p) !== isOnline(draft, p)) n++; return n; }
+function renderPages() {
+  const f = $("#filter").value.trim().toLowerCase();
+  const groups = new Map();
+  for (const p of manifest.pages) { if (!groups.has(p.group)) groups.set(p.group, {}); groups.get(p.group)[p.lang] = p; }
+  const rows = [...groups.values()].map(g => { const ref = g.fr || g.en || g.it || g.ar; return {g, ref, s: SECTION(ref.path)}; })
+    .sort((a, b) => a.s - b.s || a.ref.title.localeCompare(b.ref.title, "fr"));
+  $("#ptb").innerHTML = rows.filter(r => !f || LANGS.some(l => r.g[l] && (r.g[l].title + " " + r.g[l].path).toLowerCase().includes(f))).map(({g, ref}) => {
+    const res = LANGS.some(l => g[l] && g[l].reserve);
+    return `<tr><td class="t">${esc(ref.title)}${res ? '<span class="res">réserve</span>' : ""}<small>${esc(ref.path)}</small></td>` + LANGS.map(l => {
+      const p = g[l]; if (!p) return '<td class="l" style="color:var(--line)">—</td>';
+      const on = isOnline(draft, p), chg = on !== isOnline(status, p);
+      return `<td class="l"><button class="tg${on ? "" : " off"}${chg ? " chg" : ""}" data-path="${esc(p.path)}" title="${esc(p.title)}\n${esc(p.url)}"><i></i><span>${on ? "En ligne" : "Retrait"}</span></button></td>`;
+    }).join("") + "</tr>";
+  }).join("");
+  const n = changes();
+  $("#publish").disabled = $("#discard").disabled = n === 0;
+  $("#publish").textContent = n ? `Publier ${n} changement${n > 1 ? "s" : ""}` : "Publier les changements";
+}
+async function loadPages() {
+  manifest = await (await fetch("pages.json", {cache: "no-store"})).json();
+  const f = await readFile(ADMIN_REPO, "status.json");
+  status = JSON.parse(f.text); statusSha = f.sha; draft = JSON.parse(f.text);
+  renderPages(); deployStatus();
+}
+async function deployStatus(poll) {
+  try {
+    const r = await gh(`/repos/${OWNER}/${SITE_REPO}/actions/workflows/deploy.yml/runs?per_page=1`);
+    const run = r.workflow_runs[0]; if (!run) { $("#dstat").textContent = ""; return; }
+    const when = new Date(run.updated_at).toLocaleString("fr-FR", {dateStyle: "medium", timeStyle: "short"});
+    const s = run.status !== "completed" ? "<b>publication en cours…</b>" : run.conclusion === "success" ? `dernière publication réussie le ${when}` : `<b style="color:var(--off)">dernière publication en échec (${when})</b> · <a href="${run.html_url}" target="_blank" rel="noopener">détail</a>`;
+    $("#dstat").innerHTML = "État : " + s;
+    if (run.status !== "completed" || poll) setTimeout(() => deployStatus(run.status !== "completed"), 8000);
+    else if (poll === false) {}
+  } catch (e) { $("#dstat").textContent = "État de publication indisponible."; }
+}
+async function publish() {
+  const btn = $("#publish"); btn.disabled = true; btn.textContent = "Publication…";
+  try {
+    const fresh = await readFile(ADMIN_REPO, "status.json");
+    if (fresh.sha !== statusSha) { // modifié ailleurs : on réapplique nos changements sur la version récente
+      const base = JSON.parse(fresh.text);
+      for (const p of manifest.pages) if (isOnline(status, p) !== isOnline(draft, p)) setOnline(base, p, isOnline(draft, p));
+      draft = base; statusSha = fresh.sha;
+    }
+    draft.updated = new Date().toISOString();
+    const n = changes();
+    const res = await gh(`/repos/${OWNER}/${ADMIN_REPO}/contents/status.json`, {method: "PUT", body: JSON.stringify({message: `Gestion : ${n} page(s) basculée(s)`, content: b64e(JSON.stringify(draft, null, 1) + "\n"), sha: statusSha})});
+    statusSha = res.content.sha; status = JSON.parse(JSON.stringify(draft));
+    await gh(`/repos/${OWNER}/${SITE_REPO}/actions/workflows/deploy.yml/dispatches`, {method: "POST", body: JSON.stringify({ref: "main"})});
+    $("#dstat").innerHTML = "État : <b>publication en cours…</b>";
+    setTimeout(() => deployStatus(true), 5000);
+  } catch (e) { alertMsg("Publication impossible : " + e.message); }
+  renderPages();
+}
+function alertMsg(m) { $("#dstat").innerHTML = `<b style="color:var(--off)">${esc(m)}</b>`; }
+
+/* ------------------------------------------------------------ démarrage */
+document.addEventListener("click", e => {
+  const t = e.target.closest(".tg"); if (t) { const p = manifest.pages.find(x => x.path === t.dataset.path); setOnline(draft, p, !isOnline(draft, p)); renderPages(); }
+  const tab = e.target.closest("#tabs button"); if (tab) { show(tab.dataset.tab); if (tab.dataset.tab === "pages" && !status) loadPages(); }
+  const r = e.target.closest("#range button"); if (r) { range = r.dataset.r; document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", b === r)); renderStats(); }
+});
+$("#filter").addEventListener("input", renderPages);
+$("#discard").onclick = () => { draft = JSON.parse(JSON.stringify(status)); renderPages(); };
+$("#publish").onclick = publish;
+$("#refresh").onclick = refreshStats;
+$("#logout").onclick = logout;
+$("#copykey").onclick = async () => { try { await navigator.clipboard.writeText(token); $("#copykey").textContent = "Clé copiée"; } catch { $("#copykey").textContent = "Copie impossible"; } setTimeout(() => $("#copykey").textContent = "Copier ma clé", 2500); };
+$("#lf").onsubmit = async e => {
+  e.preventDefault(); $("#lerr").textContent = "";
+  try { await login($("#key").value.trim(), $("#remember").checked); start(); } catch (err) { token = null; $("#lerr").textContent = err.message; }
+};
+async function start() {
+  $("#tabs").hidden = false; $("#logout").hidden = false; $("#copykey").hidden = false; show("stats");
+  manifest = await fetch("pages.json", {cache: "no-store"}).then(r => r.json()).catch(() => null);
+  loadStats();
+}
+(async () => {
+  if (!token) return show("login");
+  try { await login(token, !!localStorage.getItem("vc_key")); start(); } catch (e) { localStorage.removeItem("vc_key"); sessionStorage.removeItem("vc_key"); token = null; show("login"); $("#lerr").textContent = e.message; }
+})();
+})();
+</script>
+</body>
+</html>
