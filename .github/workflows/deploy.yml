@@ -1,0 +1,37 @@
+# Publication de vancappel.com : dépôt public + dépôt privé afgto79/vancappel-admin
+# (statut des pages, pages en réserve), assemblés par .github/scripts/assemble.py.
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: public
+      - uses: actions/checkout@v4
+        with:
+          repository: afgto79/vancappel-admin
+          token: ${{ secrets.ADMIN_REPO_TOKEN }}
+          path: vault
+      - name: Assembler le site
+        run: python3 public/.github/scripts/assemble.py public vault _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

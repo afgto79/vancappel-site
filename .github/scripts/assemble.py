@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Assemble le site publié par GitHub Pages à partir du dépôt public et du dépôt privé.
+
+Usage : python3 assemble.py <dépôt public> <dépôt privé> <dossier de sortie>
+
+- Copie le dépôt public (sans .git, .github).
+- Ajoute les pages en réserve du dépôt privé (dossier pages/).
+- Lit status.json du dépôt privé : chaque chemin de "withdrawn", et chaque page en réserve absente
+  de "reserve_online", est remplacé, à la même adresse, par une page d'attente dans sa langue.
+- Retire des autres pages : liens hreflang vers une page en retrait, éléments data-gate
+  pointant vers une page en retrait ; retire ces adresses de sitemap.xml et llms.txt.
+- Tant que l'accueil est en noindex, force noindex sur les pages en réserve.
+- Écrit gestion/pages.json : inventaire des pages pour l'espace de gestion.
+"""
+import html, json, os, re, shutil, sys
+from pathlib import Path
+
+SITE = "https://vancappel.com/"
+LANGS = ("fr", "en", "it", "ar")
+
+WAIT = {
+    "fr": dict(title="Page en cours de mise à jour · van Cappel", h1="Cette page est en cours de mise à jour.",
+               p="Elle sera de nouveau accessible prochainement. Pour toute demande, écrivez-nous à",
+               back="Retour à l'accueil", tag="Expertise avant acquisition"),
+    "en": dict(title="Page being updated · van Cappel", h1="This page is being updated.",
+               p="It will be available again shortly. For any enquiry, please write to",
+               back="Back to the home page", tag="Pre-acquisition due diligence"),
+    "it": dict(title="Pagina in aggiornamento · van Cappel", h1="Questa pagina è in aggiornamento.",
+               p="Sarà di nuovo disponibile a breve. Per qualsiasi richiesta, scriveteci a",
+               back="Torna alla pagina iniziale", tag="Perizia prima dell'acquisto"),
+    "ar": dict(title="الصفحة قيد التحديث · van Cappel", h1="هذه الصفحة قيد التحديث.",
+               p="ستكون متاحة مجددًا قريبًا. لأي استفسار، يُرجى مراسلتنا على",
+               back="العودة إلى الصفحة الرئيسية", tag="استشارة قبل الشراء"),
+}
+MAIL = "contact@vancappel.com"
+
+
+def lang_of(rel):
+    first = rel.split("/", 1)[0]
+    return first if first in ("en", "it", "ar") and "/" in rel else "fr"
+
+
+def url_of(rel):
+    return SITE + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
+
+
+def waiting_page(rel):
+    lang = lang_of(rel)
+    t = WAIT[lang]
+    depth = rel.count("/")
+    up = "../" * depth
+    home = up + ("" if lang == "fr" else lang + "/")
+    home = home or "./"
+    rtl = ' dir="rtl"' if lang == "ar" else ""
+    font = "'Noto Naskh Arabic', serif" if lang == "ar" else "'Bodoni Moda', serif"
+    return f"""<!DOCTYPE html>
+<html lang="{lang}"{rtl}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(t['title'])}</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="{up}img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{{box-sizing:border-box;margin:0}}
+html,body{{height:100%}}
+body{{background:#f6f3ee;color:#1f2a30;font:300 17px/1.65 'Hanken Grotesk',system-ui,sans-serif;display:flex;flex-direction:column}}
+header{{padding:28px 6vw;border-bottom:1px solid #e2dcd2}}
+.mark{{color:#1f2a30;text-decoration:none;display:inline-flex;flex-direction:column}}
+.mark b{{font:500 24px/1 'Bodoni Moda',serif;letter-spacing:.01em}}
+.mark small{{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7a7268;margin-top:6px}}
+main{{flex:1;display:flex;align-items:center;padding:8vh 6vw}}
+.box{{max-width:640px}}
+.rule{{width:56px;height:1px;background:#a8977f;margin-bottom:28px}}
+h1{{font:400 clamp(30px,4.4vw,46px)/1.15 {font};margin-bottom:22px}}
+p{{color:#4a555b;margin-bottom:34px}}
+p a{{color:#1f2a30}}
+.btn{{display:inline-block;border:1px solid #1f2a30;color:#1f2a30;padding:13px 26px;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase}}
+.btn:hover{{background:#1f2a30;color:#f6f3ee}}
+footer{{padding:22px 6vw;font-size:13px;color:#7a7268;border-top:1px solid #e2dcd2}}
+</style>
+</head>
+<body>
+<header><a class="mark" href="{home}"><b>van Cappel</b><small>{html.escape(t['tag'])}</small></a></header>
+<main><div class="box">
+<div class="rule"></div>
+<h1>{html.escape(t['h1'])}</h1>
+<p>{html.escape(t['p'])} <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+<a class="btn" href="{home}">{html.escape(t['back'])}</a>
+</div></main>
+<footer>van Cappel</footer>
+</body>
+</html>
+"""
+
+
+def is_redirect(text):
+    return 'http-equiv="refresh"' in text[:3000]
+
+
+def main(pub, vault, out):
+    pub, vault, out = Path(pub), Path(vault), Path(out)
+    if out.exists():
+        shutil.rmtree(out)
+    shutil.copytree(pub, out, ignore=shutil.ignore_patterns(".git", ".github", "README.md"))
+
+    reserve = set()
+    pages_dir = vault / "pages"
+    if pages_dir.is_dir():
+        for f in pages_dir.rglob("*"):
+            if f.is_file():
+                rel = f.relative_to(pages_dir).as_posix()
+                dst = out / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dst)
+                if rel.endswith(".html"):
+                    reserve.add(rel)
+
+    status_file = vault / "status.json"
+    status = json.loads(status_file.read_text(encoding="utf-8")) if status_file.exists() else {}
+    withdrawn = {p.lstrip("/") for p in status.get("withdrawn", [])}
+    # une page en réserve n'est en ligne que si elle figure dans reserve_online (sécurité par défaut)
+    withdrawn |= reserve - {p.lstrip("/") for p in status.get("reserve_online", [])}
+
+    home = (out / "index.html").read_text(encoding="utf-8")
+    site_noindex = re.search(r'<meta name="robots" content="noindex', home) is not None
+
+    # inventaire avant remplacement
+    inventory = []
+    for f in sorted(out.rglob("*.html")):
+        rel = f.relative_to(out).as_posix()
+        if rel == "404.html" or rel.startswith("gestion/") or rel.startswith("Pagespubliques/"):
+            continue
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if is_redirect(text):
+            continue
+        m = re.search(r"<title>(.*?)</title>", text, re.S)
+        title = html.unescape(m.group(1).strip()) if m else rel
+        title = re.sub(r"\s*[·|]\s*van Cappel\s*$", "", title)
+        title = re.sub(r"^van Cappel\s*[·|]\s*", "", title)
+        lm = re.search(r'<html[^>]*\blang="([a-z]{2})"', text)
+        lang = lm.group(1) if lm and lm.group(1) in LANGS else lang_of(rel)
+        alts = dict(re.findall(r'<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)"', text))
+        group = alts.get("x-default") or alts.get("fr") or url_of(rel)
+        if rel in reserve:  # le manifeste est public : aucun titre de page en réserve (qui peut nommer une personne)
+            title = "Page en réserve"
+        inventory.append(dict(path=rel, url=url_of(rel), lang=lang, title=title, group=group,
+                              reserve=rel in reserve, withdrawn=rel in withdrawn))
+
+    withdrawn_urls = {url_of(p) for p in withdrawn}
+
+    # pages en retrait -> page d'attente ; autres pages -> nettoyage
+    for f in out.rglob("*.html"):
+        rel = f.relative_to(out).as_posix()
+        if rel.startswith("gestion/"):
+            continue
+        if rel in withdrawn:
+            f.write_text(waiting_page(rel), encoding="utf-8")
+            continue
+        text = f.read_text(encoding="utf-8", errors="replace")
+        new = text
+        if withdrawn_urls:
+            new = re.sub(r'<link rel="alternate" hreflang="[a-z-]+" href="([^"]+)">\n?',
+                         lambda m: "" if m.group(1) in withdrawn_urls else m.group(0), new)
+        for p in withdrawn:
+            # éléments simples marqués data-gate="chemin" (lien de menu, de pied de page...)
+            new = re.sub(r'<(a|li|span|div|p)\b[^>]*\bdata-gate="%s"[^>]*>.*?</\1>' % re.escape(p), "", new, flags=re.S)
+        # éléments data-gate dont la cible est en ligne : retirer l'attribut hidden posé par le build
+        new = re.sub(r'<(a|li|span|div|p)\b([^>]*\bdata-gate="([^"]+)"[^>]*)>',
+                     lambda m: m.group(0) if m.group(3) in withdrawn else "<%s%s>" % (m.group(1), re.sub(r"\s+hidden(?:=\"[^\"]*\")?(?=[\s>/]|$)", "", m.group(2))), new)
+        if rel in reserve and site_noindex:
+            new = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', new)
+        if new != text:
+            f.write_text(new, encoding="utf-8")
+
+    sm = out / "sitemap.xml"
+    if sm.exists() and withdrawn_urls:
+        s = sm.read_text(encoding="utf-8")
+        s = re.sub(r"\s*<url><loc>([^<]+)</loc>.*?</url>", lambda m: "" if m.group(1) in withdrawn_urls else m.group(0), s, flags=re.S)
+        s = re.sub(r'<xhtml:link rel="alternate" hreflang="[a-z-]+" href="([^"]+)"/>',
+                   lambda m: "" if m.group(1) in withdrawn_urls else m.group(0), s)
+        sm.write_text(s, encoding="utf-8")
+    llms = out / "llms.txt"
+    if llms.exists() and withdrawn_urls:
+        lines = llms.read_text(encoding="utf-8").splitlines(keepends=True)
+        llms.write_text("".join(l for l in lines if not any(u in l for u in withdrawn_urls if not u.endswith("/")) and
+                                not any(re.search(re.escape(u) + r"[)\s]", l) for u in withdrawn_urls if u.endswith("/") and u != SITE)), encoding="utf-8")
+
+    (out / "gestion").mkdir(exist_ok=True)
+    (out / "gestion" / "pages.json").write_text(json.dumps(
+        dict(site_noindex=site_noindex, pages=inventory), ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(inventory)} pages, {len(reserve)} en réserve, {len(withdrawn)} en retrait, noindex={site_noindex}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])
