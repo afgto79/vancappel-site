@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,4 +34,12 @@ jobs:
         with:
           path: _site
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Attendre avant la seconde tentative
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: deployment2
+        name: Seconde tentative de publication (erreur passagère de l'API Pages)
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
