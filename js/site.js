@@ -5,7 +5,14 @@ const f=document.getElementById('devis-form');
 if(f)f.addEventListener('submit',e=>{
  const ok=document.getElementById('ok');
  if(!f.checkValidity()){e.preventDefault();const more=f.querySelector('details');const bad=f.querySelector(':invalid');if(more&&bad&&more.contains(bad))more.open=true;f.reportValidity();return}
- if(f.getAttribute('action').includes('{{')){e.preventDefault();ok.hidden=false;ok.textContent=f.dataset.mock}
+ // envoi sans quitter la page ; sans JavaScript (ou pour un agent), le POST classique reste possible
+ e.preventDefault();
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+ const show=(msg,good)=>{ok.hidden=false;ok.textContent=msg;ok.classList.toggle('err',!good)};
+ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
+  .then(r=>{if(!r.ok)throw r;show(f.dataset.sent,true);f.reset();if(window.umami)umami.track('Demande de devis envoyée')})
+  .catch(()=>show(f.dataset.err,false))
+  .finally(()=>{btn.disabled=false});
 });
 }
 {

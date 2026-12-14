@@ -176,6 +176,7 @@ textarea{min-height:96px;resize:vertical}
 .check input{min-height:auto;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--laiton)}
 .check a{color:var(--ivory)}
 #ok{color:var(--ivory)}
+#ok.err{color:var(--laiton)}
 .sendrow{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap}
 .sendrow p{margin:0;font-size:14px;color:var(--zinc)}
 

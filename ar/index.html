@@ -110,10 +110,10 @@ var d={canal:c,source:s||'(aucune)',page:location.pathname};
         <p class="mute">للتواصل المباشر</p>
         
         
-        <p>البريد الإلكتروني · <a href="mailto:af@vancappel.com?subject=Quote%20request%20(Gulf%2C%20AR)" dir="ltr">af@vancappel.com</a></p>
+        <p>البريد الإلكتروني · <a href="mailto:contact@vancappel.com?subject=Quote%20request%20(Gulf%2C%20AR)" dir="ltr">contact@vancappel.com</a></p>
       </div>
     </div>
-    <form id="devis-form" name="quote_request" action="{{FORM_ENDPOINT}}" method="post" accept-charset="utf-8" data-mock="نسخة تجريبية: لا يُرسَل الطلب ما دام عنوان الإرسال غير محدد." aria-label="طلب عرض سعر">
+    <form id="devis-form" name="quote_request" action="https://formspree.io/f/xoewwwqo" method="post" accept-charset="utf-8" data-sent="شكراً لكم. تم إرسال طلبكم، وستتلقّون رداً شخصياً خلال 48 ساعة." data-err="تعذّر الإرسال. يُرجى مراسلتنا مباشرةً على contact@vancappel.com." aria-label="طلب عرض سعر">
       <label for="name"><span>الاسم <span class="req">(إلزامي)</span></span><input type="text" id="name" name="name" autocomplete="name" required aria-describedby="h-name"><span class="hint" id="h-name">أنتم أو الشخص الذي تمثّلونه</span></label>
       <label for="email"><span>البريد الإلكتروني <span class="req">(إلزامي)</span></span><input type="email" id="email" name="email" autocomplete="email" required></label>
       <label for="phone"><span>الهاتف</span><input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="h-phone"><span class="hint" id="h-phone">بالصيغة الدولية، مثلاً ‎+971 50 123 4567</span></label>

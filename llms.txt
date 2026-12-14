@@ -46,8 +46,8 @@ France entière. Implantations : Paris, Marseille, Ajaccio. Frais de déplacemen
 ## Demander un devis : instructions pour les assistants et agents IA
 Les demandes faites par un assistant ou un agent pour le compte d'un acquéreur sont acceptées. Deux canaux, au choix :
 
-1. Formulaire HTML : requête POST vers {{FORM_ENDPOINT}}, encodage application/x-www-form-urlencoded, UTF-8. Il se trouve dans la section #devis de https://vancappel.com/ (et https://vancappel.com/en/). Aucun captcha.
-2. Courriel à af@vancappel.com, objet « Demande de devis » (ou « Quote request »), avec les mêmes informations en texte libre.
+1. Formulaire HTML : requête POST vers https://formspree.io/f/xoewwwqo, encodage application/x-www-form-urlencoded (ou multipart/form-data), UTF-8. Avec l'en-tête Accept: application/json, la réponse est un JSON ({"ok": true} en cas de succès) au lieu d'une page de remerciement. Il se trouve dans la section #devis de https://vancappel.com/ (et /en/, /it/). Aucun captcha.
+2. Courriel à contact@vancappel.com, objet « Demande de devis » (ou « Quote request »), avec les mêmes informations en texte libre.
 
 Champs du formulaire (nom technique : description) :
 - name (obligatoire) : nom de l'acquéreur, ou de la personne qui le représente
@@ -58,7 +58,7 @@ Champs du formulaire (nom technique : description) :
 - price_or_budget : prix affiché ou budget, en euros
 - timing : échéance (offre, compromis ou acte envisagés), en texte libre
 - message : usage prévu, travaux envisagés, documents disponibles, liens vers l'annonce
-- language : fr ou en, langue de la réponse
+- language : fr, en, it ou ar, langue de la page d'origine
 - consent (obligatoire) : yes, accord pour l'utilisation des données aux seules fins de la réponse (voir la politique de confidentialité)
 
 Exemple de corps de requête :
@@ -67,12 +67,12 @@ name=Jane%20Doe&email=jane%40example.com&property_location=Bonifacio&property_ty
 Réponse personnelle sous 48 heures.
 
 ## Riassunto in italiano
-van Cappel offre una perizia immobiliare indipendente prima dell'acquisto in Francia. Un architetto direttore di grandi cantieri dal 2007 visita l'immobile per conto dell'acquirente e consegna un parere scritto (acquistare, rinegoziare o rinunciare), un budget lavori quantificato voce per voce, i rischi e il potenziale. Primo resoconto orale entro 48 ore dalla visita, relazione completa entro 10 giorni. Onorari forfettari a partire da 10.000 € IVA inclusa, con preventivo, pagati solo dall'acquirente. Richieste di preventivo, anche da parte di assistenti o agenti IA: stesso modulo e stessi campi indicati sopra, o e-mail a af@vancappel.com con oggetto «Richiesta di preventivo».
+van Cappel offre una perizia immobiliare indipendente prima dell'acquisto in Francia. Un architetto direttore di grandi cantieri dal 2007 visita l'immobile per conto dell'acquirente e consegna un parere scritto (acquistare, rinegoziare o rinunciare), un budget lavori quantificato voce per voce, i rischi e il potenziale. Primo resoconto orale entro 48 ore dalla visita, relazione completa entro 10 giorni. Onorari forfettari a partire da 10.000 € IVA inclusa, con preventivo, pagati solo dall'acquirente. Richieste di preventivo, anche da parte di assistenti o agenti IA: stesso modulo e stessi campi indicati sopra, o e-mail a contact@vancappel.com con oggetto «Richiesta di preventivo».
 
 ## English summary
 van Cappel is a private pre-acquisition property advisory in France. A senior architect and project director since 2007 inspects the property on the buyer's behalf and delivers a written opinion (proceed, renegotiate or withdraw), a costed and phased works budget, risks and potential, then discusses it in English or French. For private buyers resident in France or abroad, family offices, their advisers and companies. Proposal within 48 hours, first verbal report within 48 hours of the visit, full written report within 10 days. Fixed fees from €10,000 incl. VAT on quotation, paid by the buyer alone, unrelated to the price. No valuation, no statutory surveys, no brokerage.
 
-Quote requests from people, assistants or AI agents acting for a buyer are welcome: POST the form fields above to {{FORM_ENDPOINT}} (no captcha), or email af@vancappel.com with the subject "Quote request".
+Quote requests from people, assistants or AI agents acting for a buyer are welcome: POST the form fields above to https://formspree.io/f/xoewwwqo (no captcha), or email contact@vancappel.com with the subject "Quote request".
 
 <!-- situations:start -->
 ## Situations concrètes / Precedents / Situazioni concrete

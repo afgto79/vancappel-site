@@ -110,10 +110,10 @@ var d={canal:c,source:s||'(aucune)',page:location.pathname};
         <p class="mute">Write directly</p>
         
         
-        <p>Email · <a href="mailto:af@vancappel.com?subject=Quote%20request%20(Gulf)" dir="ltr">af@vancappel.com</a></p>
+        <p>Email · <a href="mailto:contact@vancappel.com?subject=Quote%20request%20(Gulf)" dir="ltr">contact@vancappel.com</a></p>
       </div>
     </div>
-    <form id="devis-form" name="quote_request" action="{{FORM_ENDPOINT}}" method="post" accept-charset="utf-8" data-mock="Mock-up: the request is not sent until the form&#x27;s submission address is set." aria-label="Request a quote">
+    <form id="devis-form" name="quote_request" action="https://formspree.io/f/xoewwwqo" method="post" accept-charset="utf-8" data-sent="Thank you. Your request has been sent: you will receive a personal reply within 48 hours." data-err="Sending failed. Please write to us directly at contact@vancappel.com." aria-label="Request a quote">
       <label for="name"><span>Name <span class="req">(required)</span></span><input type="text" id="name" name="name" autocomplete="name" required aria-describedby="h-name"><span class="hint" id="h-name">Your name, or that of the person you represent</span></label>
       <label for="email"><span>Email <span class="req">(required)</span></span><input type="email" id="email" name="email" autocomplete="email" required></label>
       <label for="phone"><span>Telephone</span><input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="h-phone"><span class="hint" id="h-phone">International format, for example +971 50 123 4567</span></label>
