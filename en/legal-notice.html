@@ -25,6 +25,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b31650f4-bd01-45ea-9595-7e5b8535c47a" data-domains="vancappel.com"></script>
+<script>
+(function(){
+var r=document.referrer,h='',self=location.hostname.replace(/^www\./,'');
+try{h=r?new URL(r).hostname.replace(/^www\./,'').toLowerCase():''}catch(e){}
+if(h&&h===self)return;
+var u=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase(),s=u||h;
+var AI=/chatgpt|openai|perplexity|claude\.ai|^claude$|anthropic|gemini|bard\.google|copilot|mistral|deepseek|meta\.ai|grok|you\.com|poe\.com|phind/;
+var SE=/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|qwant\.com|ecosia\.org|yahoo\.[a-z.]+|yandex\.[a-z.]+|baidu\.com|search\.brave\.com|startpage\.com|kagi\.com|naver\.com|seznam\.cz)$|googlequicksearchbox|^(google|bing)$/;
+var SO=/(^|\.)(linkedin\.com|lnkd\.in|facebook\.com|instagram\.com|t\.co|x\.com|twitter\.com|whatsapp\.com|wa\.me|youtube\.com|pinterest\.[a-z.]+|threads\.net|reddit\.com)$|^(linkedin|facebook|instagram|whatsapp|twitter|x)$/;
+var c=!s?'Direct':AI.test(s)?'IA':SE.test(s)?'Recherche':SO.test(s)?'Réseaux sociaux':u?'Campagne':'Autre site';
+var d={canal:c,source:s||'(aucune)',page:location.pathname};
+(function go(n){if(window.umami&&umami.track){umami.track('Arrivée · '+c,d)}else if(n<40){setTimeout(function(){go(n+1)},250)}})(0);
+})();
+</script>
 </head>
 <body>
 <header id="hd" class="on" data-solid><div class="wrap">
@@ -36,7 +51,7 @@
 <main>
 <section class="band" style="padding-top:160px"><div class="wrap prose">
   <h1 style="font-size:clamp(38px,5vw,64px);margin-bottom:48px">Legal notice and privacy</h1>
-  <h2>Publisher</h2><p>A.F. de Prémont ({{STATUT_EDITEUR}})</p><p>Address: 15 boulevard Sampiero, 20000 Ajaccio</p><p>SIRET: {{SIRET}}</p><p>Email: af@vancappel.com · Telephone: 06 55 55 55 55</p><p>Publication director: A.F. de Prémont</p><h2>Regulated profession</h2><p>Architect registered with the Ordre des architectes, regional council {{CONSEIL_REGIONAL_ORDRE}}, no. {{NUMERO_ORDRE}}.</p><p>Professional title: architect, awarded in France. Professional rules: French Code of Ethics for Architects (decree no. 80-217 of 20 March 1980).</p><p>Professional indemnity insurance: {{ASSUREUR_RC_PRO}}, policy no. {{NUMERO_POLICE_RC_PRO}}, territorial cover: France.</p><h2>Hosting</h2><p>GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr Street, San Francisco, CA 94107, United States.</p><h2>Intellectual property</h2><p>The texts on this site belong to the publisher. Illustrative photographs come from Unsplash and are used under the Unsplash licence.</p><h2 id="privacy">Privacy policy</h2><p>Information entered in the quote request form (name, email, telephone, details of the property and project) is used solely to answer your request and prepare a proposal. Legal basis: pre-contractual steps taken at your request.</p><p>It is transmitted through {{PRESTATAIRE_FORMULAIRE}} and is neither sold nor shared with third parties. It is kept for {{DUREE_CONSERVATION}} after the last exchange, then deleted.</p><p>You have the right of access, rectification, erasure, restriction and objection. To exercise it: af@vancappel.com. You may also complain to the CNIL (cnil.fr).</p><p>The site sets no analytics or advertising cookies.</p>
+  <h2>Publisher</h2><p>A.F. de Prémont ({{STATUT_EDITEUR}})</p><p>Address: 15 boulevard Sampiero, 20000 Ajaccio</p><p>SIRET: {{SIRET}}</p><p>Email: af@vancappel.com · Telephone: 06 55 55 55 55</p><p>Publication director: A.F. de Prémont</p><h2>Regulated profession</h2><p>Architect registered with the Ordre des architectes, regional council {{CONSEIL_REGIONAL_ORDRE}}, no. {{NUMERO_ORDRE}}.</p><p>Professional title: architect, awarded in France. Professional rules: French Code of Ethics for Architects (decree no. 80-217 of 20 March 1980).</p><p>Professional indemnity insurance: {{ASSUREUR_RC_PRO}}, policy no. {{NUMERO_POLICE_RC_PRO}}, territorial cover: France.</p><h2>Hosting</h2><p>GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr Street, San Francisco, CA 94107, United States.</p><h2>Intellectual property</h2><p>The texts on this site belong to the publisher. Illustrative photographs come from Unsplash and are used under the Unsplash licence.</p><h2 id="privacy">Privacy policy</h2><p>Information entered in the quote request form (name, email, telephone, details of the property and project) is used solely to answer your request and prepare a proposal. Legal basis: pre-contractual steps taken at your request.</p><p>It is transmitted through {{PRESTATAIRE_FORMULAIRE}} and is neither sold nor shared with third parties. It is kept for {{DUREE_CONSERVATION}} after the last exchange, then deleted.</p><p>You have the right of access, rectification, erasure, restriction and objection. To exercise it: af@vancappel.com. You may also complain to the CNIL (cnil.fr).</p><p>The site sets no cookies. Anonymous audience measurement (Umami, data hosted in the European Union) counts page views and where visits come from (search engine, AI assistant, direct link), without identifying visitors or tracking them on other sites.</p>
   <p class="note" style="margin-top:40px">Mock-up: fields in braces are to be completed.</p>
 </div></section>
 </main>
