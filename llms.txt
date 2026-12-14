@@ -74,12 +74,12 @@ van Cappel is a private pre-acquisition property advisory in France. A senior ar
 
 Quote requests from people, assistants or AI agents acting for a buyer are welcome: POST the form fields above to {{FORM_ENDPOINT}} (no captcha), or email af@vancappel.com with the subject "Quote request".
 
-<!-- cas-d-ecole:start -->
-## Cas d'école / Case studies
+<!-- situations:start -->
+## Situations concrètes / Precedents / Situazioni concrete
 Dix affaires réelles (décisions de justice françaises, presse américaine) illustrant ce qu'une expertise avant achat permet de vérifier. Chaque page cite sa source.
-- [Index (français)](https://vancappel.com/cas-d-ecole.html)
-- [Index (English)](https://vancappel.com/en/case-studies.html)
-- [Indice (italiano)](https://vancappel.com/it/casi-studio.html)
+- [Index (français)](https://vancappel.com/situations-concretes.html)
+- [Index (English)](https://vancappel.com/en/precedents.html)
+- [Indice (italiano)](https://vancappel.com/it/situazioni-concrete.html)
 - [Rihanna et la maison où il pleuvait à l'intérieur](https://vancappel.com/cas-rihanna-maison-beverly-hills-infiltrations.html) · [EN](https://vancappel.com/en/case-rihanna-beverly-hills-house-leaks.html) · [IT](https://vancappel.com/it/caso-rihanna-casa-beverly-hills-infiltrazioni.html) : Rihanna achète en 2009 une maison de 6,9 millions de dollars à Beverly Hills. À la première pluie sérieuse, l'eau entre. Ce que dit la procédure.
 - [Un château, une charpente enfermée et une clause de non-garantie](https://vancappel.com/cas-chateau-charpente-vices-caches-clause-non-garantie.html) · [EN](https://vancappel.com/en/case-chateau-roof-timbers-hidden-defects.html) · [IT](https://vancappel.com/it/caso-castello-capriate-vizi-occulti-clausola-esonero.html) : Un couple achète un château dont toute la charpente est infestée d'insectes, derrière des habillages. Il ne gagne que grâce au passé d'un des vendeurs.
 - [Sam Altman et la maison historique reconstruite à neuf](https://vancappel.com/cas-sam-altman-maison-san-francisco-defauts.html) · [EN](https://vancappel.com/en/case-sam-altman-san-francisco-mansion-defects.html) · [IT](https://vancappel.com/it/caso-sam-altman-villa-san-francisco-difetti.html) : Une société liée à Sam Altman achète 27 millions de dollars une maison de 1907 reconstruite à San Francisco. Sa plainte décrit une piscine qui fuit.
@@ -90,12 +90,12 @@ Dix affaires réelles (décisions de justice françaises, presse américaine) il
 - [Une chambre posée sur un faux plafond](https://vancappel.com/cas-combles-amenages-plancher-faux-plafond-vice-cache.html) · [EN](https://vancappel.com/en/case-loft-conversion-floor-on-false-ceiling.html) · [IT](https://vancappel.com/it/caso-sottotetto-solaio-su-controsoffitto-vizio-occulto.html) : Des combles aménagés vendus avec un appartement en 2009 reposaient sur l'ossature d'un faux plafond. Le vendeur, auteur des travaux, est condamné.
 - [Nick Jonas, Priyanka Chopra et la question de savoir qui paiera](https://vancappel.com/cas-nick-jonas-priyanka-chopra-maison-moisissures.html) · [EN](https://vancappel.com/en/case-nick-jonas-priyanka-chopra-house-mould.html) · [IT](https://vancappel.com/it/caso-nick-jonas-priyanka-chopra-casa-muffa.html) : Le couple achète en 2019 une maison à Los Angeles. Étanchéité défaillante, moisissures : en 2023, chacun se renvoie la responsabilité.
 - [« Sans activité » : quand le diagnostic termites se trompe](https://vancappel.com/cas-diagnostic-termites-errone-sans-activite.html) · [EN](https://vancappel.com/en/case-termite-report-wrong-no-activity.html) · [IT](https://vancappel.com/it/caso-certificato-termiti-errato-nessuna-attivita.html) : L'état parasitaire mentionnait des termites « sans activité ». Après l'achat, les insectes sont là. Ce que la Cour de cassation a jugé en 2015.
-<!-- cas-d-ecole:end -->
+<!-- situations:end -->
 
 <!-- golfe:start -->
 ## Buyers from the Gulf and the Middle East
 Dedicated page for private buyers, family offices and advisers from the GCC: same service, delivered at a distance, in English or French, through the buyer's representatives if preferred, with a confidentiality agreement on request. WhatsApp contact available.
 - [Gulf & Middle East (English)](https://vancappel.com/en/gulf.html)
 - [الخليج والشرق الأوسط (العربية)](https://vancappel.com/ar/)
-- [دراسات حالة (العربية)](https://vancappel.com/ar/cases.html)
+- [حالات واقعية (العربية)](https://vancappel.com/ar/cases.html)
 <!-- golfe:end -->

@@ -281,3 +281,19 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .e404[dir=rtl]{font-family:"IBM Plex Sans Arabic","Hanken Grotesk",sans-serif}
 .e404[dir=rtl] h2{font-family:"Amiri",Georgia,serif;letter-spacing:0}
 .e404[dir=rtl] .btn{font-family:inherit;letter-spacing:0}
+/* en-tête rééquilibré (globe avant le bouton) + lien secondaire du hero */
+header .wrap{gap:clamp(12px,2vw,28px)}
+.hcta .s{display:none}
+@media(max-width:1100px){.hcta{margin-left:0}.lang{margin-inline-start:auto}}
+@media(max-width:560px){.hcta .l{display:none}.hcta .s{display:inline}.hcta{padding:0 16px}header .wrap{gap:10px}.lang summary{padding:0 6px}}
+@media(max-width:380px){.hcta{display:inline-flex}.mark b{font-size:17px;letter-spacing:.1em}}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.hero .acts .alt{color:#fff;text-decoration:none;font:400 15px "Hanken Grotesk",sans-serif;letter-spacing:.02em;min-height:44px;display:inline-flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.45)}
+.hero .acts .alt::after{content:"\2192";transition:transform .3s}
+.hero .acts .alt:hover{border-bottom-color:#fff}
+.hero .acts .alt:hover::after{transform:translateX(4px)}
+[dir=rtl] .hero .acts .alt::after{content:"\2190"}
+[dir=rtl] .hero .acts .alt:hover::after{transform:translateX(-4px)}
+nav a{white-space:nowrap}
+@media(max-width:1440px){nav{gap:22px}}
+@media(max-width:1279px){nav{display:none}.lang{margin-inline-start:auto}}
