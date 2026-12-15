@@ -1,8 +1,6 @@
 # Moteurs de recherche et agents IA bienvenus
 User-agent: *
 Allow: /
-# Rapport type PDF : bloqué tant que le site est en noindex. Retirer cette ligne à la levée du noindex.
-Disallow: /docs/
 # Espace de gestion (connexion requise)
 Disallow: /gestion/
 

@@ -9,7 +9,9 @@ Usage : python3 assemble.py <dépôt public> <dépôt privé> <dossier de sortie
   de "reserve_online", est remplacé, à la même adresse, par une page d'attente dans sa langue.
 - Retire des autres pages : liens hreflang vers une page en retrait, éléments data-gate
   pointant vers une page en retrait ; retire ces adresses de sitemap.xml et llms.txt.
-- Tant que l'accueil est en noindex, force noindex sur les pages en réserve.
+- Pages en retrait (dont toute page en réserve absente de reserve_online) : page d'attente en noindex,
+  hors sitemap.xml et llms.txt, y compris après la levée du noindex du site (15/12/2026).
+- Tant que l'accueil est en noindex, force aussi noindex sur les pages en réserve mises en ligne.
 - Écrit gestion/pages.json : inventaire des pages pour l'espace de gestion.
 """
 import html, json, os, re, shutil, sys
