@@ -69,13 +69,41 @@ svg text{font:11px 'Hanken Grotesk';fill:var(--mute)}
 .status{font-size:14px;color:var(--mute)}
 .status b{color:var(--ink);font-weight:500}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
-@media(max-width:700px){header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}}
+.flows{display:grid;gap:12px}
+.flow{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.flow h3{font:500 15px 'Hanken Grotesk';margin-bottom:2px}
+.flow p{font-size:13px;color:var(--mute);margin-bottom:10px}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px 0}
+.step{display:flex;align-items:center}
+.step+.step:before{content:"→";color:var(--stone);font-size:18px;padding:0 9px}
+.chip{display:block;overflow-wrap:anywhere;border:1px solid var(--line);border-left:4px solid var(--pc,var(--stone));background:#fdfcfa;padding:6px 10px;text-decoration:none;min-width:120px;max-width:240px}
+a.chip:hover{background:#f3efe8}
+.chip b{display:block;font-weight:500;font-size:13.5px}
+.chip small{display:block;font-size:11.5px;color:var(--mute);line-height:1.35;margin-top:1px}
+.chip em{font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pc,var(--stone))}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute);margin:4px 0 14px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--pc);margin-right:6px;vertical-align:-1px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px;align-items:start}
+.svc{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pc,var(--stone));padding:16px 18px;scroll-margin-top:90px}
+.svc:target{outline:2px solid var(--stone)}
+.svc .pv{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--pc,var(--mute))}
+.svc h3{font:400 20px/1.25 'Bodoni Moda',serif;margin:2px 0 6px}
+.svc .role{margin-bottom:10px}
+.svc dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:13.5px}
+.svc dt{color:var(--mute);font-size:12px;letter-spacing:.04em;padding-top:1px}
+.svc ul{padding-left:18px;font-size:13.5px;margin:8px 0 0}
+.svc li{margin:2px 0}
+.svc .links{margin-top:12px}
+.svc .noel{margin-top:10px;font-size:13px;background:#f6f1e7;border-left:3px solid var(--stone);padding:7px 10px}
+.live{font-size:13px;margin-top:8px}
+.live b{font-weight:500}
+@media(max-width:700px){.svc dl{grid-template-columns:1fr}.chip{min-width:0;max-width:100%}.step+.step:before{padding:0 6px}header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}}
 </style>
 </head>
 <body>
 <header>
   <a class="mark" href="../"><b>van Cappel</b><small>Gestion du site</small></a>
-  <nav id="tabs" hidden><button data-tab="stats" aria-selected="true">Statistiques</button><button data-tab="pages" aria-selected="false">Pages</button></nav>
+  <nav id="tabs" hidden><button data-tab="stats" aria-selected="true">Statistiques</button><button data-tab="pages" aria-selected="false">Pages</button><button data-tab="services" aria-selected="false">Services</button></nav>
   <span class="sp"></span>
   <span class="who" id="who"></span>
   <button class="btn ghost" id="copykey" hidden title="Copie la clé d'accès dans le presse-papiers, pour l'enregistrer dans un gestionnaire de mots de passe ou se connecter sur un autre appareil">Copier ma clé</button>
@@ -137,6 +165,14 @@ svg text{font:11px 'Hanken Grotesk';fill:var(--mute)}
   <div class="card"><table class="pages"><thead><tr><th>Page</th><th style="text-align:center">FR</th><th style="text-align:center">EN</th><th style="text-align:center">IT</th><th style="text-align:center">AR</th></tr></thead><tbody id="ptb"></tbody></table></div>
   <p class="note">Les pages marquées « réserve » ne sont pas dans le dépôt public : elles restent invisibles, même dans le code source, tant qu'elles sont en retrait.</p>
 </section>
+
+<section id="services" hidden>
+  <div class="toolbar">
+    <div><h1>Services</h1><div class="status" id="svcstat"></div></div>
+  </div>
+  <p class="sub">Ce que le site utilise et comment les services s'enchaînent. Aucun mot de passe ni jeton n'apparaît ici : seulement le compte à utiliser et le lien vers chaque console. Le contenu vient du fichier privé services.json.</p>
+  <div id="svcbody"></div>
+</section>
 </main>
 
 <script>
@@ -159,7 +195,7 @@ const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,
 const b64e = s => { const b = new TextEncoder().encode(s); let x = ""; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
 async function readFile(repo, path) { const f = await gh(`/repos/${OWNER}/${repo}/contents/${path}`); return {text: b64d(f.content), sha: f.sha}; }
 
-function show(id) { for (const s of ["login", "stats", "pages"]) $("#" + s).hidden = s !== id; document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id)); }
+function show(id) { for (const s of ["login", "stats", "pages", "services"]) $("#" + s).hidden = s !== id; document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id)); }
 
 async function login(key, remember) {
   token = key;
@@ -317,10 +353,54 @@ async function publish() {
 }
 function alertMsg(m) { $("#dstat").innerHTML = `<b style="color:var(--off)">${esc(m)}</b>`; }
 
+/* ------------------------------------------------------------ services */
+let services = null;
+async function loadServices() {
+  try { services = JSON.parse((await readFile(ADMIN_REPO, "services.json")).text); }
+  catch (e) { $("#svcbody").innerHTML = `<div class="empty">${e.status === 404 ? "Inventaire absent du dépôt privé (services.json)." : "Lecture impossible : " + esc(e.message)}</div>`; return; }
+  renderServices(); liveRuns();
+}
+function renderServices() {
+  const S = services, P = S.providers || {}, byId = Object.fromEntries(S.services.map(x => [x.id, x]));
+  const pc = p => `--pc:${esc((P[p] || {}).color || "var(--stone)")}`;
+  const url = u => /^https:\/\//.test(u) ? esc(u) : "#";
+  $("#svcstat").innerHTML = `${S.services.length} services · inventaire du <b>${esc(new Date(S.updated).toLocaleDateString("fr-FR", {dateStyle: "long"}))}</b>`;
+  const used = new Set(S.services.map(x => x.p));
+  const legend = `<div class="legend">${Object.entries(P).filter(([k]) => used.has(k) || k === "visitor").map(([k, v]) => `<span style="${pc(k)}">${esc(v.name)}</span>`).join("")}</div>`;
+  const flows = S.flows.map(f => `<div class="flow"><h3>${esc(f.title)}</h3>${f.desc ? `<p>${esc(f.desc)}</p>` : ""}<div class="chain">${f.steps.map(st => {
+    const sv = byId[st.s], p = sv ? sv.p : st.p, inner = `<em>${esc((P[p] || {}).name || "")}</em><b>${esc(st.label)}</b>${st.detail ? `<small>${esc(st.detail)}</small>` : ""}`;
+    return `<div class="step">${sv ? `<a class="chip" style="${pc(p)}" href="#svc-${esc(sv.id)}" title="Voir la fiche ${esc(sv.name)}">${inner}</a>` : `<span class="chip" style="${pc(p)}">${inner}</span>`}</div>`;
+  }).join("")}</div></div>`).join("");
+  const groups = [...new Set(S.services.map(x => x.group))];
+  const cards = groups.map(g => `<h2>${esc(g)}</h2><div class="svcs">${S.services.filter(x => x.group === g).map(x => `<article class="svc" id="svc-${esc(x.id)}" style="${pc(x.p)}">
+    <div class="pv">${esc((P[x.p] || {}).name || "")}</div><h3>${esc(x.name)}</h3><div class="role">${esc(x.role)}</div>
+    <dl>${x.account ? `<dt>Compte</dt><dd>${esc(x.account)}</dd>` : ""}${x.plan ? `<dt>Offre</dt><dd>${esc(x.plan)}</dd>` : ""}${x.where ? `<dt>Où régler</dt><dd>${esc(x.where)}</dd>` : ""}${x.verified ? `<dt>Vérifié</dt><dd>${esc(x.verified)}</dd>` : ""}</dl>
+    ${x.facts && x.facts.length ? `<ul>${x.facts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    ${x.live ? '<div class="live" id="liveruns">État des automatismes…</div>' : ""}
+    ${x.noel ? `<div class="noel"><b>À Noël :</b> ${esc(x.noel)}</div>` : ""}
+    ${x.links && x.links.length ? `<div class="links">${x.links.map(l => `<a href="${url(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
+  </article>`).join("")}</div>`).join("");
+  $("#svcbody").innerHTML = `<h2>Schéma des flux</h2>${legend}<div class="flows">${flows}</div>${cards}`;
+}
+async function liveRuns() {
+  const one = async (repo, wf, name) => {
+    try {
+      const r = (await gh(`/repos/${OWNER}/${repo}/actions/workflows/${wf}/runs?per_page=1`)).workflow_runs[0];
+      if (!r) return `${name} : jamais lancé`;
+      const when = new Date(r.created_at), h = (Date.now() - when) / 36e5, d = when.toLocaleString("fr-FR", {dateStyle: "medium", timeStyle: "short"});
+      const ok = r.status !== "completed" ? "en cours" : r.conclusion === "success" ? "réussi" : "<b style=\"color:var(--off)\">en échec</b>";
+      const late = wf === "stats.yml" && h > 12 ? ' · <b style="color:var(--off)">aucune collecte depuis plus de 12 h</b>' : "";
+      return `${name} : dernier passage le <b>${d}</b>, ${ok}${late} · <a href="${r.html_url}" target="_blank" rel="noopener">détail</a>`;
+    } catch (e) { return `${name} : état indisponible`; }
+  };
+  const lines = await Promise.all([one(SITE_REPO, "deploy.yml", "Publier le site"), one(ADMIN_REPO, "stats.yml", "Statistiques")]);
+  const el = $("#liveruns"); if (el) el.innerHTML = lines.join("<br>");
+}
+
 /* ------------------------------------------------------------ démarrage */
 document.addEventListener("click", e => {
   const t = e.target.closest(".tg"); if (t) { const p = manifest.pages.find(x => x.path === t.dataset.path); setOnline(draft, p, !isOnline(draft, p)); renderPages(); }
-  const tab = e.target.closest("#tabs button"); if (tab) { show(tab.dataset.tab); if (tab.dataset.tab === "pages" && !status) loadPages(); }
+  const tab = e.target.closest("#tabs button"); if (tab) { show(tab.dataset.tab); if (tab.dataset.tab === "pages" && !status) loadPages(); if (tab.dataset.tab === "services" && !services) loadServices(); }
   const r = e.target.closest("#range button"); if (r) { range = r.dataset.r; document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", b === r)); renderStats(); }
 });
 $("#filter").addEventListener("input", renderPages);
