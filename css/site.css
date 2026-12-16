@@ -328,3 +328,7 @@ nav a{white-space:nowrap}
 /* menu de l'accueil : 7 entrées à Noël (Repères + L'architecte) ; resserré pour tenir dès 1280 px */
 @media(max-width:1599px){nav{gap:16px}nav a{letter-spacing:.1em}}
 @media(max-width:1379px){nav{gap:13px}nav a{font-size:11px;letter-spacing:.08em}header .wrap{gap:14px}}
+
+/* titres : coupe « texte » de Bodoni Moda (déliés plus épais), demande AF 16/12 ; le logo garde la coupe d'affichage */
+*,*::before,*::after{font-optical-sizing:none!important;font-variation-settings:"opsz" 11}
+.mark b{font-optical-sizing:auto!important;font-variation-settings:normal}
