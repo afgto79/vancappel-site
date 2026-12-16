@@ -1,0 +1,31 @@
+# Envoi ponctuel IndexNow après la PR 28 (branche de travail uniquement, jamais fusionné)
+name: IndexNow ponctuel
+on:
+  push:
+    branches: [claude/project-thread-0gukqn]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier la mise en ligne puis soumettre les URL du sitemap
+        run: |
+          python3 - <<'PY'
+          import re, json, urllib.request
+          get = lambda u: urllib.request.urlopen(u).read().decode()
+          sm = get("https://vancappel.com/sitemap.xml")
+          urls = re.findall(r"<loc>([^<]+)</loc>", sm)
+          print(len(urls), "URL ; llms.txt dans le sitemap :", any("llms" in u for u in urls))
+          page = get("https://vancappel.com/cas-merule-vice-cache-quatorze-ans-procedure.html")
+          print("en ligne : index.html#devis =", "index.html#devis" in page, "; claude:search =", "claude:search" in page,
+                "; title =", re.search(r"<title>(.*?)</title>", page).group(1))
+          assert "index.html#devis" not in page and "claude:search" not in page
+          body = json.dumps({"host": "vancappel.com", "key": "326bda8f803ad334f3b94ba269565187",
+                             "keyLocation": "https://vancappel.com/326bda8f803ad334f3b94ba269565187.txt",
+                             "urlList": urls}).encode()
+          for ep in ["https://api.indexnow.org/IndexNow", "https://www.bing.com/IndexNow"]:
+              req = urllib.request.Request(ep, data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+              try:
+                  r = urllib.request.urlopen(req); print(ep, r.status, r.read()[:300])
+              except urllib.error.HTTPError as e:
+                  print(ep, e.code, e.read()[:300])
+          PY
