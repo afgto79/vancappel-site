@@ -315,3 +315,16 @@ nav a{white-space:nowrap}
 /* lien vers le rapport type PDF */
 .pdf{margin:14px 0 0;font-size:15px}.pdf a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}.pdf a::after{content:" \2197"}.pdf span{display:block;font-size:13px;opacity:.7;margin-top:2px}
 [dir=rtl] .pdf a::after{content:" \2196"}
+
+/* repères : réponses aux questions d'acquéreurs (build_reperes.py) */
+.rep .upd{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 28px}
+.rep .brief{border-left:2px solid var(--laiton);padding:4px 0 4px 24px;margin:0 0 8px}
+.rep .brief h2{font-size:13px;font-family:"Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--mute)}
+.rep .brief p{font-size:20px;line-height:1.55;color:var(--ink,inherit);margin:0}
+.rep h2.small{font-size:20px;margin:48px 0 8px}
+.rep ul.tocheck li{padding-left:4px}
+[dir=rtl] .rep .brief{border-left:0;border-right:2px solid var(--laiton);padding:4px 24px 4px 0}
+@media(max-width:640px){.rep .brief p{font-size:18px}.rep .brief{padding-left:18px}}
+/* menu de l'accueil : 7 entrées à Noël (Repères + L'architecte) ; resserré pour tenir dès 1280 px */
+@media(max-width:1599px){nav{gap:16px}nav a{letter-spacing:.1em}}
+@media(max-width:1379px){nav{gap:13px}nav a{font-size:11px;letter-spacing:.08em}header .wrap{gap:14px}}
