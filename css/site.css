@@ -332,3 +332,14 @@ nav a{white-space:nowrap}
 /* titres : coupe « texte » de Bodoni Moda (déliés plus épais), demande AF 16/12 ; le logo garde la coupe d'affichage */
 *,*::before,*::after{font-optical-sizing:none!important;font-variation-settings:"opsz" 11}
 .mark b{font-optical-sizing:auto!important;font-variation-settings:normal}
+
+/* contraste des bandeaux photo (16/12) : tout texte posé sur une photo doit atteindre le niveau WCAG AA
+   (4,5:1 ; 3:1 pour les grands titres), même sur une photo claire. Un voile en haut pour l'en-tête,
+   un voile sous le bloc de texte (dense derrière le texte, fondu au-dessus) ; le haut de la photo reste lisible. */
+.hero::before,.hero.deep::before{background:linear-gradient(180deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.6) 84px,rgba(0,0,0,.22) 170px,rgba(0,0,0,0) 260px)}
+.hero .in{padding-top:clamp(96px,16vh,170px);background:linear-gradient(0deg,rgba(0,0,0,calc(var(--veil,.6) + .14)) 0,rgba(0,0,0,var(--veil,.6)) calc(100% - clamp(96px,16vh,170px)),rgba(0,0,0,0) 100%)}
+.hero h1,.hero .sub,.hero .lead{text-shadow:0 1px 18px rgba(0,0,0,.28)}
+.hero .sub{color:#fff}.hero .lead{color:rgba(255,255,255,.95)}.hero .reassure{color:rgba(255,255,255,.9)}
+@media(max-width:860px){.hero::before,.hero.deep::before{background:linear-gradient(180deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.6) 76px,rgba(0,0,0,.2) 150px,rgba(0,0,0,0) 220px)}}
+.hero .acts .alt{background:rgba(0,0,0,.45)}
+@media(max-width:560px){.hero .acts .alt{background:rgba(0,0,0,.58)}}
