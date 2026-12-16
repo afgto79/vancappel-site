@@ -237,7 +237,7 @@ function fill30(rows) { // complète les jours sans visite
 function renderStats() {
   if (!stats) return;
   const g = new Date(stats.generated);
-  $("#sgen").innerHTML = `Données du <b>${g.toLocaleString("fr-FR", {dateStyle: "long", timeStyle: "short"})}</b> · mises à jour automatiquement trois fois par jour`;
+  $("#sgen").innerHTML = `Données du <b>${g.toLocaleString("fr-FR", {dateStyle: "long", timeStyle: "short"})}</b> · collecte automatique toutes les 3 h, relancée à l'ouverture si les données ont plus de 6 h`;
   $("#noidx").innerHTML = manifest && manifest.site_noindex ? '<p class="sub">Le site est encore en <b>noindex</b> : les moteurs ne l\'indexent pas, Google et Bing n\'ont donc pas encore de données.</p>' : "";
   const u = stats.umami || {};
   if (u.error || !u.ranges) { $("#tiles").innerHTML = `<div class="empty">Umami indisponible : ${esc(u.error || "pas de données")}</div>`; }
@@ -255,7 +255,7 @@ function renderStats() {
     const t = u.top30 || {};
     const ev = Array.isArray(t.events) ? t.events.filter(r => String(r.x).startsWith("Arrivée")).map(r => ({x: String(r.x).replace(/^Arrivée\s*·\s*/, ""), y: r.y})) : t.events;
     list("#events", ev);
-    list("#toppages", t.pages);
+    list("#toppages", Array.isArray(t.pages) ? t.pages.filter(r => !/^\/gestion(\/|$)/.test(String(r.x))) : t.pages);
     list("#refs", t.referrers);
     list("#countries", t.countries, x => { try { return COUNTRY.of(x); } catch { return x; } });
   }
@@ -416,7 +416,9 @@ $("#lf").onsubmit = async e => {
 async function start() {
   $("#tabs").hidden = false; $("#logout").hidden = false; $("#copykey").hidden = false; show("stats");
   manifest = await fetch("pages.json", {cache: "no-store"}).then(r => r.json()).catch(() => null);
-  loadStats();
+  await loadStats();
+  // filet de sécurité : la planification GitHub est irrégulière, on relance la collecte si les données ont plus de 6 h
+  if (!stats || Date.now() - new Date(stats.generated).getTime() > 6 * 3600e3) refreshStats();
 }
 (async () => {
   if (!token) return show("login");
