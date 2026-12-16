@@ -65,6 +65,25 @@ svg text{font:11px 'Hanken Grotesk';fill:var(--mute)}
 .tg.off{color:var(--off)}.tg.off i{background:var(--off)}
 .tg.chg{outline:2px solid var(--stone);outline-offset:1px}
 .tg span{min-width:46px;text-align:left}
+.menus{display:grid;gap:10px}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:2px}
+.menu>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;list-style:none;user-select:none}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>summary:before{content:"";width:7px;height:7px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+.menu[open]>summary:before{transform:rotate(45deg)}
+.menu>summary:hover{background:#fbf9f6}
+.menu>summary:focus-visible{outline:2px solid var(--stone);outline-offset:-2px}
+.menu .mt{font:400 19px/1.2 'Bodoni Moda',serif}
+.menu .mc{font-size:13px;color:var(--mute)}
+.menu .mc b{font-weight:500;color:var(--ink)}
+.menu .mp{font-size:12px;color:#fff;background:var(--stone);padding:2px 8px;border-radius:10px;white-space:nowrap}
+.menu .mbody{border-top:1px solid var(--line);padding:4px 18px 14px}
+.menu .mtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0 4px;font-size:13px;color:var(--mute)}
+.menu .mtools .sp{flex:1}
+.menu .mtools button{background:none;border:1px solid var(--line);padding:5px 10px;font:500 12px 'Hanken Grotesk';cursor:pointer;color:var(--ink);border-radius:2px}
+.menu .mtools button:hover{border-color:var(--ink)}
+.menu .mdesc{flex-basis:100%}
+.hubtag{font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
 .res{font-size:11px;color:var(--stone);letter-spacing:.06em;text-transform:uppercase;margin-left:6px}
 .status{font-size:14px;color:var(--mute)}
 .status b{color:var(--ink);font-weight:500}
@@ -97,7 +116,7 @@ a.chip:hover{background:#f3efe8}
 .svc .noel{margin-top:10px;font-size:13px;background:#f6f1e7;border-left:3px solid var(--stone);padding:7px 10px}
 .live{font-size:13px;margin-top:8px}
 .live b{font-weight:500}
-@media(max-width:700px){.svc dl{grid-template-columns:1fr}.chip{min-width:0;max-width:100%}.step+.step:before{padding:0 6px}header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}}
+@media(max-width:700px){.svc dl{grid-template-columns:1fr}.chip{min-width:0;max-width:100%}.step+.step:before{padding:0 6px}header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}.menu>summary{flex-wrap:wrap;gap:4px 12px}.pages td.l{width:auto}.tg span{display:none}}
 </style>
 </head>
 <body>
@@ -162,8 +181,8 @@ a.chip:hover{background:#f3efe8}
     <button class="btn" id="publish" disabled>Publier les changements</button>
   </div>
   <p class="sub">Une page « en retrait » est remplacée, à la même adresse, par une page d'attente dans sa langue, et retirée du plan du site et des liens de langue. Elle revient telle quelle quand vous la remettez en ligne. Chaque publication prend une à deux minutes.</p>
-  <div class="card"><table class="pages"><thead><tr><th>Page</th><th style="text-align:center">FR</th><th style="text-align:center">EN</th><th style="text-align:center">IT</th><th style="text-align:center">AR</th></tr></thead><tbody id="ptb"></tbody></table></div>
-  <p class="note">Les pages marquées « réserve » ne sont pas dans le dépôt public : elles restent invisibles, même dans le code source, tant qu'elles sont en retrait.</p>
+  <div class="toolbar" style="margin-bottom:10px"><button class="btn ghost" id="openall" type="button">Tout déplier</button><button class="btn ghost" id="closeall" type="button">Tout replier</button></div>
+  <div class="menus" id="menus"></div>
 </section>
 
 <section id="services" hidden>
@@ -289,7 +308,17 @@ async function refreshStats() {
 }
 
 /* ------------------------------------------------------------ pages */
-const SECTION = p => /^(index\.html|(en|it|ar)\/index\.html)$/.test(p) ? 0 : /situations-concretes|precedents|situazioni|cases\.html/.test(p) ? 1 : /gulf/.test(p) ? 2 : /qui-sommes|about|chi-siamo/.test(p) ? 3 : /references/.test(p) ? 4 : /mentions|legal|note-legali/.test(p) ? 9 : 5;
+const MENUS = [
+  {id: "principales", t: "Pages principales", d: "Accueils et page Golfe."},
+  {id: "situations", t: "Situations concrètes", d: "Index et cas d'école commentés."},
+  {id: "articles", t: "Articles", d: "Pages de repères et réponses aux questions des acquéreurs.", empty: "Aucun article publié pour l'instant. Ils apparaîtront ici dès leur mise en ligne."},
+  {id: "reserve", t: "Pages en réserve", d: "Hors dépôt public : invisibles, même dans le code source, tant qu'elles sont en retrait.", nobulk: true},
+  {id: "legal", t: "Informations légales", d: "Mentions légales et confidentialité."},
+  {id: "autres", t: "Autres pages", d: "", hideEmpty: true},
+];
+// secours si pages.json ne porte pas encore la rubrique (ancien assembleur)
+const sectionOf = p => p.section || (p.reserve ? "reserve" : /(^|\/)(index|gulf)\.html$/.test(p.path) ? "principales" : /situations-concretes|precedents|situazioni|cases\.html|(^|\/)(cas|case|caso)-/.test(p.path) ? "situations" : /mentions|legal|note-legali/.test(p.path) ? "legal" : "autres");
+const openState = JSON.parse(localStorage.getItem("vc_menus") || "{}");
 function isOnline(st, page) { return page.reserve ? (st.reserve_online || []).includes(page.path) : !(st.withdrawn || []).includes(page.path); }
 function setOnline(st, page, on) {
   const key = page.reserve ? "reserve_online" : "withdrawn", arr = new Set(st[key] || []);
@@ -297,23 +326,45 @@ function setOnline(st, page, on) {
   st[key] = [...arr].sort();
 }
 function changes() { let n = 0; for (const p of manifest.pages) if (isOnline(status, p) !== isOnline(draft, p)) n++; return n; }
-function renderPages() {
-  const f = $("#filter").value.trim().toLowerCase();
+function pageRows() {
   const groups = new Map();
   for (const p of manifest.pages) { if (!groups.has(p.group)) groups.set(p.group, {}); groups.get(p.group)[p.lang] = p; }
-  const rows = [...groups.values()].map(g => { const ref = g.fr || g.en || g.it || g.ar; return {g, ref, s: SECTION(ref.path)}; })
-    .sort((a, b) => a.s - b.s || a.ref.title.localeCompare(b.ref.title, "fr"));
-  $("#ptb").innerHTML = rows.filter(r => !f || LANGS.some(l => r.g[l] && (r.g[l].title + " " + r.g[l].path).toLowerCase().includes(f))).map(({g, ref}) => {
-    const res = LANGS.some(l => g[l] && g[l].reserve);
-    return `<tr><td class="t">${esc(ref.title)}${res ? '<span class="res">réserve</span>' : ""}<small>${esc(ref.path)}</small></td>` + LANGS.map(l => {
-      const p = g[l]; if (!p) return '<td class="l" style="color:var(--line)">—</td>';
-      const on = isOnline(draft, p), chg = on !== isOnline(status, p);
-      return `<td class="l"><button class="tg${on ? "" : " off"}${chg ? " chg" : ""}" data-path="${esc(p.path)}" title="${esc(p.title)}\n${esc(p.url)}"><i></i><span>${on ? "En ligne" : "Retrait"}</span></button></td>`;
-    }).join("") + "</tr>";
-  }).join("");
+  return [...groups.values()].map(g => { const ref = g.fr || g.en || g.it || g.ar; return {g, ref, s: sectionOf(ref), hub: LANGS.some(l => g[l] && g[l].hub)}; });
+}
+function rowHtml({g, ref, hub}) {
+  const res = LANGS.some(l => g[l] && g[l].reserve);
+  return `<tr><td class="t">${esc(ref.title)}${hub ? '<span class="hubtag">index</span>' : ""}${res && sectionOf(ref) !== "reserve" ? '<span class="res">réserve</span>' : ""}<small>${esc(ref.path)}</small></td>` + LANGS.map(l => {
+    const p = g[l]; if (!p) return '<td class="l" style="color:var(--line)">—</td>';
+    const on = isOnline(draft, p), chg = on !== isOnline(status, p);
+    return `<td class="l"><button class="tg${on ? "" : " off"}${chg ? " chg" : ""}" data-path="${esc(p.path)}" title="${esc(p.title)}\n${esc(p.url)}" aria-label="${esc(l.toUpperCase())} : ${on ? "en ligne" : "en retrait"}"><i></i><span>${on ? "En ligne" : "Retrait"}</span></button></td>`;
+  }).join("") + "</tr>";
+}
+function renderPages() {
+  const f = $("#filter").value.trim().toLowerCase();
+  const all = pageRows();
+  const match = r => !f || LANGS.some(l => r.g[l] && (r.g[l].title + " " + r.g[l].path).toLowerCase().includes(f));
+  $("#menus").innerHTML = MENUS.map(m => {
+    const rows = all.filter(r => r.s === m.id).sort((a, b) => (b.hub - a.hub) || a.ref.title.localeCompare(b.ref.title, "fr"));
+    if (!rows.length && m.hideEmpty) return "";
+    const shown = rows.filter(match);
+    if (f && !shown.length) return "";
+    const pages = rows.flatMap(r => LANGS.map(l => r.g[l]).filter(Boolean));
+    const on = pages.filter(p => isOnline(draft, p)).length, pend = pages.filter(p => isOnline(draft, p) !== isOnline(status, p)).length;
+    const open = f ? true : openState[m.id] ?? false;
+    const count = rows.length ? `${rows.length} ${rows.length > 1 ? "pages" : "page"} · <b>${on}</b> sur ${pages.length} versions en ligne` : "vide";
+    const tools = `<div class="mtools">${m.d ? `<span class="mdesc">${esc(m.d)}</span>` : ""}${rows.length && !m.nobulk ? `<span class="sp"></span><button type="button" data-bulk="${m.id}" data-on="1">Tout mettre en ligne</button><button type="button" data-bulk="${m.id}" data-on="0">Tout mettre en retrait</button>` : ""}</div>`;
+    const body = rows.length
+      ? `<table class="pages"><thead><tr><th>Page</th>${LANGS.map(l => `<th style="text-align:center">${l.toUpperCase()}</th>`).join("")}</tr></thead><tbody>${shown.map(rowHtml).join("")}</tbody></table>`
+      : `<div class="empty">${esc(m.empty || "Aucune page.")}</div>`;
+    return `<details class="menu" data-menu="${m.id}"${open ? " open" : ""}><summary><span class="mt">${esc(m.t)}</span><span class="mc">${count}</span>${pend ? `<span class="mp">${pend} à publier</span>` : ""}</summary><div class="mbody">${tools}${body}</div></details>`;
+  }).join("") || '<div class="card empty">Aucune page ne correspond au filtre.</div>';
   const n = changes();
   $("#publish").disabled = $("#discard").disabled = n === 0;
   $("#publish").textContent = n ? `Publier ${n} changement${n > 1 ? "s" : ""}` : "Publier les changements";
+}
+function bulk(menu, on) {
+  for (const r of pageRows()) if (r.s === menu) for (const l of LANGS) if (r.g[l]) setOnline(draft, r.g[l], on);
+  renderPages();
 }
 async function loadPages() {
   manifest = await (await fetch("pages.json", {cache: "no-store"})).json();
@@ -401,9 +452,15 @@ async function liveRuns() {
 document.addEventListener("click", e => {
   const t = e.target.closest(".tg"); if (t) { const p = manifest.pages.find(x => x.path === t.dataset.path); setOnline(draft, p, !isOnline(draft, p)); renderPages(); }
   const tab = e.target.closest("#tabs button"); if (tab) { show(tab.dataset.tab); if (tab.dataset.tab === "pages" && !status) loadPages(); if (tab.dataset.tab === "services" && !services) loadServices(); }
+  const bk = e.target.closest("[data-bulk]"); if (bk) bulk(bk.dataset.bulk, bk.dataset.on === "1");
   const r = e.target.closest("#range button"); if (r) { range = r.dataset.r; document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", b === r)); renderStats(); }
 });
 $("#filter").addEventListener("input", renderPages);
+// mémorise les menus dépliés (sauf pendant un filtrage, qui déplie tout)
+$("#menus").addEventListener("toggle", e => { if ($("#filter").value.trim()) return; const d = e.target.closest("details.menu"); if (!d) return; openState[d.dataset.menu] = d.open; localStorage.setItem("vc_menus", JSON.stringify(openState)); }, true);
+const setAll = open => { for (const m of MENUS) openState[m.id] = open; localStorage.setItem("vc_menus", JSON.stringify(openState)); renderPages(); };
+$("#openall").onclick = () => setAll(true);
+$("#closeall").onclick = () => setAll(false);
 $("#discard").onclick = () => { draft = JSON.parse(JSON.stringify(status)); renderPages(); };
 $("#publish").onclick = publish;
 $("#refresh").onclick = refreshStats;

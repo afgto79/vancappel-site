@@ -12,7 +12,9 @@ Usage : python3 assemble.py <dépôt public> <dépôt privé> <dossier de sortie
 - Pages en retrait (dont toute page en réserve absente de reserve_online) : page d'attente en noindex,
   hors sitemap.xml et llms.txt, y compris après la levée du noindex du site (15/12/2026).
 - Tant que l'accueil est en noindex, force aussi noindex sur les pages en réserve mises en ligne.
-- Écrit gestion/pages.json : inventaire des pages pour l'espace de gestion.
+- Écrit gestion/pages.json : inventaire des pages pour l'espace de gestion, avec la rubrique
+  de chaque page (menus de l'onglet Pages) : balise <meta name="vc-section" content="...">
+  émise par le build si présente, sinon déduite du chemin (voir section_of).
 """
 import html, json, os, re, shutil, sys
 from pathlib import Path
@@ -35,6 +37,30 @@ WAIT = {
                back="العودة إلى الصفحة الرئيسية", tag="استشارة قبل الشراء"),
 }
 MAIL = "contact@vancappel.com"
+
+# Rubriques de l'onglet Pages. Une page peut imposer la sienne par <meta name="vc-section" content="...">.
+SECTIONS = ("principales", "situations", "articles", "reserve", "legal", "autres")
+# pages d'index d'une rubrique : affichées en tête de leur menu
+HUBS = re.compile(r"^(situations-concretes|en/precedents|it/situazioni-concrete|ar/cases"
+                  r"|reperes|en/guidance|it/guide|ar/guidance)\.html$")
+
+
+def section_of(rel, text, reserve):
+    if reserve:  # le manifeste est public : la rubrique d'une page en réserve ne dit rien de son contenu
+        return "reserve"
+    m = re.search(r'<meta name="vc-section" content="([a-z]+)"', text[:8000])
+    if m and m.group(1) in SECTIONS:
+        return m.group(1)
+    name = rel.rsplit("/", 1)[-1]
+    if name in ("index.html", "gulf.html"):
+        return "principales"
+    if re.match(r"(situations-concretes|en/precedents|it/situazioni-concrete|ar/cases)\.html$", rel) or re.match(r"(cas|case|caso)-", name):
+        return "situations"
+    if re.match(r"(reperes|en/guidance|it/guide|ar/guidance)\.html$", rel) or re.match(r"(repere|guide|guida)-", name):
+        return "articles"
+    if name in ("mentions-legales.html", "legal-notice.html", "note-legali.html"):
+        return "legal"
+    return "autres"
 
 
 def lang_of(rel):
@@ -149,6 +175,7 @@ def main(pub, vault, out):
         if rel in reserve:  # le manifeste est public : aucun titre de page en réserve (qui peut nommer une personne)
             title = "Page en réserve"
         inventory.append(dict(path=rel, url=url_of(rel), lang=lang, title=title, group=group,
+                              section=section_of(rel, text, rel in reserve), hub=bool(HUBS.match(rel)),
                               reserve=rel in reserve, withdrawn=rel in withdrawn))
 
     withdrawn_urls = {url_of(p) for p in withdrawn}
