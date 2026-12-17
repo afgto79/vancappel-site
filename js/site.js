@@ -1,6 +1,6 @@
 {
 const hd=document.getElementById('hd');
-if(hd){const on=()=>hd.classList.toggle('on',scrollY>60||hd.hasAttribute('data-solid'));addEventListener('scroll',on,{passive:true});on();}
+if(hd){const on=()=>hd.classList.toggle('on',scrollY>8||hd.hasAttribute('data-solid'));addEventListener('scroll',on,{passive:true});on();}
 const f=document.getElementById('devis-form');
 if(f)f.addEventListener('submit',e=>{
  const ok=document.getElementById('ok');
