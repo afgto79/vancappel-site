@@ -1,8 +1,8 @@
-# Envoi ponctuel IndexNow après la PR 29 (branche de travail uniquement, jamais fusionnée)
+# Envoi ponctuel IndexNow après la PR 30 (branche de travail uniquement, jamais fusionnée)
 name: IndexNow ponctuel
 on:
   push:
-    branches: [claude/indexnow-illustrations-1797449363]
+    branches: [claude/indexnow-ipad-1797518394]
 jobs:
   ping:
     runs-on: ubuntu-latest
@@ -15,8 +15,8 @@ jobs:
           sm = get("https://vancappel.com/sitemap.xml")
           urls = re.findall(r"<loc>([^<]+)</loc>", sm)
           page = get("https://vancappel.com/cas-villa-2-millions-construite-sans-autorisation-notaire.html")
-          print(len(urls), "URL ; chalet en ligne :", "chalet-alpes.webp" in page)
-          assert "chalet-alpes.webp" in page
+          print(len(urls), "URL ; voile en ligne :", "--veil2" in page)
+          assert "--veil2" in page
           body = json.dumps({"host": "vancappel.com", "key": "326bda8f803ad334f3b94ba269565187",
                              "keyLocation": "https://vancappel.com/326bda8f803ad334f3b94ba269565187.txt",
                              "urlList": urls}).encode()
