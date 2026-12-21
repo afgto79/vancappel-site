@@ -115,6 +115,15 @@ a.chip:hover{background:#f3efe8}
 .svc .links{margin-top:12px}
 .svc .noel{margin-top:10px;font-size:13px;background:#f6f1e7;border-left:3px solid var(--stone);padding:7px 10px}
 .live{font-size:13px;margin-top:8px}
+#rcf{max-width:760px}
+#rcf .fld{margin-bottom:16px}
+#rcf label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+#rcf label i{font-style:normal;color:var(--stone)}
+#rcf input,#rcf select{width:100%;padding:10px 12px;border:1px solid var(--line);font:15px 'Hanken Grotesk';background:#fdfcfa;color:var(--ink)}
+#rcf .hint{font-size:12.5px;color:var(--mute);margin-top:5px}
+#rcf .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.preview{border-left:3px solid var(--stone);background:#f6f1e7;padding:10px 14px;font-size:14px;margin:4px 0 18px}
+.preview.none{border-color:var(--line);background:#fbf9f6;color:var(--mute)}
 .live b{font-weight:500}
 @media(max-width:700px){.svc dl{grid-template-columns:1fr}.chip{min-width:0;max-width:100%}.step+.step:before{padding:0 6px}header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}.menu>summary{flex-wrap:wrap;gap:4px 12px}.pages td.l{width:auto}.tg span{display:none}}
 </style>
@@ -122,7 +131,7 @@ a.chip:hover{background:#f3efe8}
 <body>
 <header>
   <a class="mark" href="../"><b>van Cappel</b><small>Gestion du site</small></a>
-  <nav id="tabs" hidden><button data-tab="stats" aria-selected="true">Statistiques</button><button data-tab="pages" aria-selected="false">Pages</button><button data-tab="services" aria-selected="false">Services</button></nav>
+  <nav id="tabs" hidden><button data-tab="stats" aria-selected="true">Statistiques</button><button data-tab="pages" aria-selected="false">Pages</button><button data-tab="services" aria-selected="false">Services</button><button data-tab="legal" aria-selected="false">Mentions légales</button></nav>
   <span class="sp"></span>
   <span class="who" id="who"></span>
   <button class="btn ghost" id="copykey" hidden title="Copie la clé d'accès dans le presse-papiers, pour l'enregistrer dans un gestionnaire de mots de passe ou se connecter sur un autre appareil">Copier ma clé</button>
@@ -192,6 +201,29 @@ a.chip:hover{background:#f3efe8}
   <p class="sub">Ce que le site utilise et comment les services s'enchaînent. Aucun mot de passe ni jeton n'apparaît ici : seulement le compte à utiliser et le lien vers chaque console. Le contenu vient du fichier privé services.json.</p>
   <div id="svcbody"></div>
 </section>
+
+<section id="legal" hidden>
+  <div class="toolbar">
+    <div><h1>Mentions légales</h1><div class="status" id="lstat"></div></div>
+  </div>
+  <h2 style="margin-top:6px">Éditeur du site</h2>
+  <div class="card" id="edcard" style="max-width:760px;margin-bottom:8px"><div class="empty">Chargement…</div></div>
+  <h2>Assurance de responsabilité civile professionnelle</h2>
+  <p class="sub">Assurance de responsabilité civile professionnelle de l'architecte. Les mentions légales doivent indiquer l'assureur, ses coordonnées et la couverture géographique du contrat (Code de la consommation, art. R. 111-2). Saisie ici, elle s'affiche à la publication dans les quatre langues du site. Tant que l'assureur, le n° de contrat ou la couverture manque, rien n'est affiché.</p>
+  <div id="rcslot"></div>
+  <form id="rcf" class="card" autocomplete="off">
+    <div class="fld"><label for="rc_ins">Assureur <i>obligatoire</i></label><input id="rc_ins" maxlength="120" placeholder="Nom de la compagnie, tel qu'il figure sur l'attestation"></div>
+    <div class="fld"><label for="rc_addr">Adresse de l'assureur <i>recommandée</i></label><input id="rc_addr" maxlength="200" placeholder="Adresse du siège ou de l'agence, telle qu'elle figure sur l'attestation"><div class="hint">La loi demande les coordonnées de l'assureur : sans adresse, seul son nom est affiché.</div></div>
+    <div class="fld"><label for="rc_pol">N° de contrat <i>obligatoire</i></label><input id="rc_pol" maxlength="60"></div>
+    <div class="fld"><label for="rc_cov">Couverture géographique <i>obligatoire</i></label>
+      <select id="rc_cov"><option value="">Choisir…</option><option value="france">France</option><option value="france_ue">France et Union européenne</option><option value="monde_hors_usa_canada">Monde entier, hors États-Unis et Canada</option><option value="monde">Monde entier</option><option value="autre">Autre (texte libre)</option></select>
+      <input id="rc_cov_txt" maxlength="160" hidden placeholder="Couverture exacte, telle qu'elle figure sur l'attestation" style="margin-top:8px">
+      <div class="hint">Les choix de la liste sont traduits dans les quatre langues ; un texte libre est affiché tel quel partout.</div></div>
+    <label style="font-size:13px;color:var(--mute);margin-bottom:6px">Aperçu (version française)</label>
+    <div class="preview none" id="rc_prev"></div>
+    <div class="acts"><button class="btn" id="rc_save" type="submit">Enregistrer et publier</button><button class="btn ghost" id="rc_clear" type="button" hidden>Retirer la mention</button><span class="status" id="rc_msg"></span></div>
+  </form>
+</section>
 </main>
 
 <script>
@@ -214,7 +246,7 @@ const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,
 const b64e = s => { const b = new TextEncoder().encode(s); let x = ""; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
 async function readFile(repo, path) { const f = await gh(`/repos/${OWNER}/${repo}/contents/${path}`); return {text: b64d(f.content), sha: f.sha}; }
 
-function show(id) { for (const s of ["login", "stats", "pages", "services"]) $("#" + s).hidden = s !== id; document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id)); }
+function show(id) { for (const s of ["login", "stats", "pages", "services", "legal"]) $("#" + s).hidden = s !== id; document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id)); }
 
 async function login(key, remember) {
   token = key;
@@ -372,16 +404,16 @@ async function loadPages() {
   status = JSON.parse(f.text); statusSha = f.sha; draft = JSON.parse(f.text);
   renderPages(); deployStatus();
 }
-async function deployStatus(poll) {
+async function deployStatus(poll, el = "#dstat") {
   try {
     const r = await gh(`/repos/${OWNER}/${SITE_REPO}/actions/workflows/deploy.yml/runs?per_page=1`);
-    const run = r.workflow_runs[0]; if (!run) { $("#dstat").textContent = ""; return; }
+    const run = r.workflow_runs[0]; if (!run) { $(el).textContent = ""; return; }
     const when = new Date(run.updated_at).toLocaleString("fr-FR", {dateStyle: "medium", timeStyle: "short"});
     const s = run.status !== "completed" ? "<b>publication en cours…</b>" : run.conclusion === "success" ? `dernière publication réussie le ${when}` : `<b style="color:var(--off)">dernière publication en échec (${when})</b> · <a href="${run.html_url}" target="_blank" rel="noopener">détail</a>`;
-    $("#dstat").innerHTML = "État : " + s;
-    if (run.status !== "completed" || poll) setTimeout(() => deployStatus(run.status !== "completed"), 8000);
+    $(el).innerHTML = "État : " + s;
+    if (run.status !== "completed" || poll) setTimeout(() => deployStatus(run.status !== "completed", el), 8000);
     else if (poll === false) {}
-  } catch (e) { $("#dstat").textContent = "État de publication indisponible."; }
+  } catch (e) { $(el).textContent = "État de publication indisponible."; }
 }
 async function publish() {
   const btn = $("#publish"); btn.disabled = true; btn.textContent = "Publication…";
@@ -403,6 +435,87 @@ async function publish() {
   renderPages();
 }
 function alertMsg(m) { $("#dstat").innerHTML = `<b style="color:var(--off)">${esc(m)}</b>`; }
+
+/* ------------------------------------------------------------ mentions légales : assurance RC pro */
+// Fichier privé legal.json (dépôt vancappel-admin) ; l'assembleur (.github/scripts/assemble.py) l'insère
+// dans l'emplacement prévu des mentions légales, en FR/EN/IT/AR, à chaque publication.
+const COVER = {france: "France", france_ue: "France et Union européenne", monde_hors_usa_canada: "monde entier, hors États-Unis et Canada", monde: "monde entier"};
+let legal = null, legalSha = null, clearArmed = false;
+function rcForm() {
+  const sel = $("#rc_cov").value;
+  return {assureur: $("#rc_ins").value.trim(), adresse: $("#rc_addr").value.trim(), contrat: $("#rc_pol").value.trim(),
+          couverture: sel === "autre" ? $("#rc_cov_txt").value.trim() : sel};
+}
+function rcComplete(rc) { return !!(rc && rc.assureur && rc.contrat && rc.couverture); }
+function rcPreview() {
+  $("#rc_cov_txt").hidden = $("#rc_cov").value !== "autre";
+  const rc = rcForm(), el = $("#rc_prev");
+  if (!rcComplete(rc)) { el.className = "preview none"; el.textContent = "Incomplet : rien ne sera affiché dans les mentions légales."; return; }
+  el.className = "preview";
+  el.textContent = `Assurance de responsabilité civile professionnelle : ${rc.assureur}${rc.adresse ? ", " + rc.adresse : ""}, contrat n° ${rc.contrat}, couverture géographique : ${COVER[rc.couverture] || rc.couverture}.`;
+}
+function rcSlotInfo() {
+  const n = manifest && manifest.rc_pro_slots;
+  $("#rcslot").innerHTML = n ? "" : '<p class="preview none" style="margin-bottom:18px">Les mentions légales en ligne n\'ont pas encore d\'emplacement pour l\'assurance : l\'éditeur actuel du site est un particulier. La saisie est conservée et s\'affichera automatiquement dès que les mentions légales seront publiées au nom de l\'architecte (ci-dessus).</p>';
+}
+async function loadLegal() {
+  try { const f = await readFile(ADMIN_REPO, "legal.json"); legal = JSON.parse(f.text); legalSha = f.sha; }
+  catch (e) { if (e.status !== 404) { $("#rc_msg").innerHTML = `<b style="color:var(--off)">Lecture impossible : ${esc(e.message)}</b>`; return; } legal = {}; legalSha = null; }
+  const rc = legal.rc_pro || {};
+  $("#rc_ins").value = rc.assureur || ""; $("#rc_addr").value = rc.adresse || ""; $("#rc_pol").value = rc.contrat || "";
+  const known = !rc.couverture || rc.couverture in COVER;
+  $("#rc_cov").value = known ? (rc.couverture || "") : "autre"; $("#rc_cov_txt").value = known ? "" : rc.couverture;
+  $("#rc_clear").hidden = !rcComplete(rc);
+  if (legal.updated) $("#rc_msg").textContent = "Dernière modification : " + new Date(legal.updated).toLocaleString("fr-FR", {dateStyle: "long", timeStyle: "short"});
+  renderEditor(); rcSlotInfo(); rcPreview(); deployStatus(false, "#lstat");
+}
+async function saveLegal(rc) {
+  const btn = $("#rc_save"); btn.disabled = true; $("#rc_clear").disabled = true; $("#rc_msg").textContent = "Enregistrement…";
+  try {
+    try { legalSha = (await readFile(ADMIN_REPO, "legal.json")).sha; } catch (e) { if (e.status !== 404) throw e; legalSha = null; }
+    const data = {...(legal || {}), rc_pro: rc, updated: new Date().toISOString(),
+      note: "Assurance RC pro affichée dans les mentions légales (FR/EN/IT/AR) par l'assembleur du site. Fichier modifié par l'espace de gestion https://vancappel.com/gestion/."};
+    const res = await gh(`/repos/${OWNER}/${ADMIN_REPO}/contents/legal.json`, {method: "PUT", body: JSON.stringify({
+      message: rc ? "Gestion : assurance RC pro mise à jour" : "Gestion : assurance RC pro retirée", content: b64e(JSON.stringify(data, null, 1) + "\n"), ...(legalSha ? {sha: legalSha} : {})})});
+    legal = data; legalSha = res.content.sha;
+    await gh(`/repos/${OWNER}/${SITE_REPO}/actions/workflows/deploy.yml/dispatches`, {method: "POST", body: JSON.stringify({ref: "main"})});
+    $("#rc_msg").textContent = rc ? "Enregistré. Publication en cours (une à deux minutes)." : "Mention retirée. Publication en cours (une à deux minutes).";
+    $("#rc_clear").hidden = !rcComplete(rc);
+    $("#lstat").innerHTML = "État : <b>publication en cours…</b>";
+    setTimeout(() => deployStatus(true, "#lstat"), 5000);
+  } catch (e) { $("#rc_msg").innerHTML = `<b style="color:var(--off)">Enregistrement impossible : ${esc(e.message)}</b>`; }
+  btn.disabled = false; $("#rc_clear").disabled = false;
+}
+
+/* ------------------------------------------------------------ mentions légales : éditeur du site */
+// status.json (dépôt privé) : "editor" = "particulier" (défaut) ou "architecte". En « architecte », l'assembleur
+// remplace les mentions légales publiques par la version conservée dans le dossier editeur/ du dépôt privé.
+let edArmed = false;
+function renderEditor() {
+  const el = $("#edcard"); if (!manifest) { el.innerHTML = '<div class="empty">Inventaire du site indisponible.</div>'; return; }
+  const cur = manifest.editor || "particulier", avail = manifest.editor_variant;
+  const label = cur === "architecte" ? "l'architecte, en son nom (identité, SIRET, inscription à l'Ordre, assurance)" : "un particulier (version actuelle, sans données professionnelles)";
+  let btn = "";
+  if (cur === "architecte") btn = `<button class="btn ghost" id="edbtn" data-to="particulier" type="button">${edArmed ? "Confirmer le retour à l'éditeur particulier" : "Revenir à l'éditeur particulier"}</button>`;
+  else if (avail) btn = `<button class="btn" id="edbtn" data-to="architecte" type="button">${edArmed ? "Confirmer : publier les mentions au nom de l'architecte" : "Publier les mentions légales au nom de l'architecte"}</button>`;
+  el.innerHTML = `<p class="status">Les mentions légales en ligne désignent comme éditeur <b>${label}</b>.</p>` +
+    (cur !== "architecte" && avail ? '<p class="note">La version au nom de l\'architecte est prête dans le dépôt privé, dans les quatre langues. Un clic la publie (une à deux minutes), un autre revient à la version actuelle. À faire en même temps que la mise en ligne de la page de l\'architecte (onglet Pages).</p>' : "") +
+    (cur !== "architecte" && !avail ? '<p class="note">Aucune version au nom de l\'architecte n\'est disponible dans le dépôt privé.</p>' : "") +
+    (btn ? `<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${btn}<span class="status" id="edmsg"></span></div>` : "");
+}
+async function setEditor(to) {
+  const b = $("#edbtn"); if (b) b.disabled = true;
+  try {
+    const f = await readFile(ADMIN_REPO, "status.json"), st = JSON.parse(f.text);
+    st.editor = to; st.updated = new Date().toISOString();
+    const res = await gh(`/repos/${OWNER}/${ADMIN_REPO}/contents/status.json`, {method: "PUT", body: JSON.stringify({message: `Gestion : éditeur du site = ${to}`, content: b64e(JSON.stringify(st, null, 1) + "\n"), sha: f.sha})});
+    if (status) { status.editor = to; draft.editor = to; statusSha = res.content.sha; }
+    await gh(`/repos/${OWNER}/${SITE_REPO}/actions/workflows/deploy.yml/dispatches`, {method: "POST", body: JSON.stringify({ref: "main"})});
+    manifest.editor = to; edArmed = false; renderEditor();
+    $("#edmsg").textContent = "Publication en cours (une à deux minutes). Rechargez la page ensuite pour voir l'état à jour.";
+    $("#lstat").innerHTML = "État : <b>publication en cours…</b>"; setTimeout(() => deployStatus(true, "#lstat"), 5000);
+  } catch (e) { edArmed = false; renderEditor(); $("#edmsg").innerHTML = `<b style="color:var(--off)">Changement impossible : ${esc(e.message)}</b>`; }
+}
 
 /* ------------------------------------------------------------ services */
 let services = null;
@@ -451,7 +564,7 @@ async function liveRuns() {
 /* ------------------------------------------------------------ démarrage */
 document.addEventListener("click", e => {
   const t = e.target.closest(".tg"); if (t) { const p = manifest.pages.find(x => x.path === t.dataset.path); setOnline(draft, p, !isOnline(draft, p)); renderPages(); }
-  const tab = e.target.closest("#tabs button"); if (tab) { show(tab.dataset.tab); if (tab.dataset.tab === "pages" && !status) loadPages(); if (tab.dataset.tab === "services" && !services) loadServices(); }
+  const tab = e.target.closest("#tabs button"); if (tab) { show(tab.dataset.tab); if (tab.dataset.tab === "pages" && !status) loadPages(); if (tab.dataset.tab === "services" && !services) loadServices(); if (tab.dataset.tab === "legal" && !legal) loadLegal(); }
   const bk = e.target.closest("[data-bulk]"); if (bk) bulk(bk.dataset.bulk, bk.dataset.on === "1");
   const r = e.target.closest("#range button"); if (r) { range = r.dataset.r; document.querySelectorAll("#range button").forEach(b => b.setAttribute("aria-pressed", b === r)); renderStats(); }
 });
@@ -463,6 +576,23 @@ $("#openall").onclick = () => setAll(true);
 $("#closeall").onclick = () => setAll(false);
 $("#discard").onclick = () => { draft = JSON.parse(JSON.stringify(status)); renderPages(); };
 $("#publish").onclick = publish;
+$("#rcf").addEventListener("input", () => { rcPreview(); clearArmed = false; $("#rc_clear").textContent = "Retirer la mention"; });
+$("#rcf").onsubmit = e => {
+  e.preventDefault(); const rc = rcForm();
+  if (!rcComplete(rc)) { $("#rc_msg").innerHTML = '<b style="color:var(--off)">Assureur, n° de contrat et couverture sont obligatoires.</b>'; return; }
+  saveLegal(rc);
+};
+document.addEventListener("click", e => { // double clic de confirmation (pas de boîte de dialogue)
+  const b = e.target.closest("#edbtn"); if (!b) return;
+  if (!edArmed) { edArmed = true; renderEditor(); return; }
+  setEditor(b.dataset.to);
+});
+$("#rc_clear").onclick = () => { // double clic de confirmation (pas de boîte de dialogue)
+  if (!clearArmed) { clearArmed = true; $("#rc_clear").textContent = "Confirmer le retrait"; return; }
+  clearArmed = false; $("#rc_clear").textContent = "Retirer la mention";
+  for (const id of ["rc_ins", "rc_addr", "rc_pol", "rc_cov_txt"]) $("#" + id).value = ""; $("#rc_cov").value = ""; rcPreview();
+  saveLegal(null);
+};
 $("#refresh").onclick = refreshStats;
 $("#logout").onclick = logout;
 $("#copykey").onclick = async () => { try { await navigator.clipboard.writeText(token); $("#copykey").textContent = "Clé copiée"; } catch { $("#copykey").textContent = "Copie impossible"; } setTimeout(() => $("#copykey").textContent = "Copier ma clé", 2500); };

@@ -12,6 +12,12 @@ Usage : python3 assemble.py <dépôt public> <dépôt privé> <dossier de sortie
 - Pages en retrait (dont toute page en réserve absente de reserve_online) : page d'attente en noindex,
   hors sitemap.xml et llms.txt, y compris après la levée du noindex du site (15/12/2026).
 - Tant que l'accueil est en noindex, force aussi noindex sur les pages en réserve mises en ligne.
+- Mentions légales, éditeur : si status.json porte "editor": "architecte", les pages du dossier editeur/ du
+  dépôt privé (mentions légales FR/EN/IT/AR au nom de l'architecte) remplacent les pages publiques de même
+  chemin ; sinon elles ne sont pas utilisées. Réglé depuis l'onglet Mentions légales de /gestion/.
+- Mentions légales : l'emplacement <p data-rcpro hidden></p> émis par le build est rempli avec l'assurance
+  RC pro saisie dans l'espace de gestion (legal.json du dépôt privé), dans la langue de la page ; il est
+  supprimé tant que l'assureur, le n° de contrat ou la couverture manque (jamais de texte provisoire).
 - Écrit gestion/pages.json : inventaire des pages pour l'espace de gestion, avec la rubrique
   de chaque page (menus de l'onglet Pages) : balise <meta name="vc-section" content="...">
   émise par le build si présente, sinon déduite du chemin (voir section_of).
@@ -124,6 +130,37 @@ footer{{padding:22px 6vw;font-size:13px;color:#7a7268;border-top:1px solid #e2dc
 """
 
 
+RC_SLOT = re.compile(r'<p data-rcpro hidden></p>')
+# couverture géographique : valeurs proposées par l'espace de gestion ; toute autre valeur est un texte libre affiché tel quel
+COVER = {
+    "france": dict(fr="France", en="France", it="Francia", ar="فرنسا"),
+    "france_ue": dict(fr="France et Union européenne", en="France and the European Union", it="Francia e Unione europea", ar="فرنسا والاتحاد الأوروبي"),
+    "monde_hors_usa_canada": dict(fr="monde entier, hors États-Unis et Canada", en="worldwide, excluding the United States and Canada",
+                                  it="tutto il mondo, esclusi Stati Uniti e Canada", ar="جميع أنحاء العالم باستثناء الولايات المتحدة وكندا"),
+    "monde": dict(fr="monde entier", en="worldwide", it="tutto il mondo", ar="جميع أنحاء العالم"),
+}
+
+
+def rc_text(rc, lang):
+    """Phrase « assurance RC pro » de la page, ou None si la saisie est incomplète."""
+    if not isinstance(rc, dict):
+        return None
+    ins, addr, pol, cov = (str(rc.get(k) or "").strip() for k in ("assureur", "adresse", "contrat", "couverture"))
+    if not (ins and pol and cov):
+        return None
+    e = html.escape
+    cov_t = COVER[cov][lang] if cov in COVER else cov
+    if lang == "ar":
+        b = lambda x: f'<bdi dir="ltr">{e(x)}</bdi>'
+        who = b(ins) + (f"، {b(addr)}" if addr else "")
+        cov_h = e(cov_t) if cov in COVER else b(cov_t)
+        return f"تأمين المسؤولية المهنية: {who}، رقم الوثيقة {b(pol)}، النطاق الجغرافي للتغطية: {cov_h}."
+    who = e(ins) + (f", {e(addr)}" if addr else "")
+    return {"fr": f"Assurance de responsabilité civile professionnelle : {who}, contrat n° {e(pol)}, couverture géographique : {e(cov_t)}.",
+            "en": f"Professional indemnity insurance: {who}, policy no. {e(pol)}, territorial cover: {e(cov_t)}.",
+            "it": f"Assicurazione di responsabilità civile professionale: {who}, polizza n. {e(pol)}, copertura territoriale: {e(cov_t)}."}[lang]
+
+
 def is_redirect(text):
     return 'http-equiv="refresh"' in text[:3000]
 
@@ -149,8 +186,22 @@ def main(pub, vault, out):
     status_file = vault / "status.json"
     status = json.loads(status_file.read_text(encoding="utf-8")) if status_file.exists() else {}
     withdrawn = {p.lstrip("/") for p in status.get("withdrawn", [])}
+
+    # éditeur du site : version « architecte » des mentions légales, conservée dans le dépôt privé
+    editor = status.get("editor", "particulier")
+    ed_dir = vault / "editeur"
+    ed_files = [f for f in ed_dir.rglob("*.html")] if ed_dir.is_dir() else []
+    if editor == "architecte":
+        for f in ed_files:
+            dst = out / f.relative_to(ed_dir)
+            if dst.exists():  # ne remplace qu'une page publique existante
+                shutil.copy2(f, dst)
     # une page en réserve n'est en ligne que si elle figure dans reserve_online (sécurité par défaut)
     withdrawn |= reserve - {p.lstrip("/") for p in status.get("reserve_online", [])}
+
+    legal_file = vault / "legal.json"
+    legal = json.loads(legal_file.read_text(encoding="utf-8")) if legal_file.exists() else {}
+    rc_slots = 0
 
     home = (out / "index.html").read_text(encoding="utf-8")
     site_noindex = re.search(r'<meta name="robots" content="noindex', home) is not None
@@ -199,6 +250,11 @@ def main(pub, vault, out):
         # éléments data-gate dont la cible est en ligne : retirer l'attribut hidden posé par le build
         new = re.sub(r'<(a|li|span|div|p)\b([^>]*\bdata-gate="([^"]+)"[^>]*)>',
                      lambda m: m.group(0) if m.group(3) in withdrawn else "<%s%s>" % (m.group(1), re.sub(r"\s+hidden(?:=\"[^\"]*\")?(?=[\s>/]|$)", "", m.group(2))), new)
+        if RC_SLOT.search(new):
+            rc_slots += 1
+            lm = re.search(r'<html[^>]*\blang="([a-z]{2})"', new)
+            t = rc_text(legal.get("rc_pro"), lm.group(1) if lm and lm.group(1) in LANGS else lang_of(rel))
+            new = RC_SLOT.sub(f"<p>{t}</p>" if t else "", new)
         if rel in reserve and site_noindex:
             new = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', new)
         if new != text:
@@ -219,8 +275,9 @@ def main(pub, vault, out):
 
     (out / "gestion").mkdir(exist_ok=True)
     (out / "gestion" / "pages.json").write_text(json.dumps(
-        dict(site_noindex=site_noindex, pages=inventory), ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(inventory)} pages, {len(reserve)} en réserve, {len(withdrawn)} en retrait, noindex={site_noindex}")
+        dict(site_noindex=site_noindex, editor=editor, editor_variant=bool(ed_files), rc_pro_slots=rc_slots, pages=inventory), ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(inventory)} pages, {len(reserve)} en réserve, {len(withdrawn)} en retrait, noindex={site_noindex}, "
+          f"éditeur={editor}{' (version architecte disponible)' if ed_files else ''}, emplacements RC pro={rc_slots} ({'rempli' if rc_text(legal.get('rc_pro'), 'fr') else 'vide'})")
 
 
 if __name__ == "__main__":
