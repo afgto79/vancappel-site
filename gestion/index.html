@@ -65,6 +65,8 @@ svg text{font:11px 'Hanken Grotesk';fill:var(--mute)}
 .tg.off{color:var(--off)}.tg.off i{background:var(--off)}
 .tg.chg{outline:2px solid var(--stone);outline-offset:1px}
 .tg span{min-width:46px;text-align:left}
+.pvw{display:block;margin:5px auto 0;border:0;background:none;padding:0;color:var(--mute);font:500 11.5px 'Hanken Grotesk';text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.pvw:hover{color:var(--ink)}
 .menus{display:grid;gap:10px}
 .menu{background:var(--card);border:1px solid var(--line);border-radius:2px}
 .menu>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;list-style:none;user-select:none}
@@ -189,7 +191,7 @@ a.chip:hover{background:#f3efe8}
     <button class="btn ghost" id="discard" disabled>Annuler</button>
     <button class="btn" id="publish" disabled>Publier les changements</button>
   </div>
-  <p class="sub">Une page « en retrait » est remplacée, à la même adresse, par une page d'attente dans sa langue, et retirée du plan du site et des liens de langue. Elle revient telle quelle quand vous la remettez en ligne. Chaque publication prend une à deux minutes.</p>
+  <p class="sub">Une page « en retrait » est remplacée, à la même adresse, par une page d'attente dans sa langue, et retirée du plan du site et des liens de langue. Elle revient telle quelle quand vous la remettez en ligne ; le lien « Aperçu » sous une page en retrait l'ouvre dans un nouvel onglet telle qu'elle sera publiée, sans rien changer au site. Chaque publication prend une à deux minutes.</p>
   <div class="toolbar" style="margin-bottom:10px"><button class="btn ghost" id="openall" type="button">Tout déplier</button><button class="btn ghost" id="closeall" type="button">Tout replier</button></div>
   <div class="menus" id="menus"></div>
 </section>
@@ -368,7 +370,8 @@ function rowHtml({g, ref, hub}) {
   return `<tr><td class="t">${esc(ref.title)}${hub ? '<span class="hubtag">index</span>' : ""}${res && sectionOf(ref) !== "reserve" ? '<span class="res">réserve</span>' : ""}<small>${esc(ref.path)}</small></td>` + LANGS.map(l => {
     const p = g[l]; if (!p) return '<td class="l" style="color:var(--line)">—</td>';
     const on = isOnline(draft, p), chg = on !== isOnline(status, p);
-    return `<td class="l"><button class="tg${on ? "" : " off"}${chg ? " chg" : ""}" data-path="${esc(p.path)}" title="${esc(p.title)}\n${esc(p.url)}" aria-label="${esc(l.toUpperCase())} : ${on ? "en ligne" : "en retrait"}"><i></i><span>${on ? "En ligne" : "Retrait"}</span></button></td>`;
+    return `<td class="l"><button class="tg${on ? "" : " off"}${chg ? " chg" : ""}" data-path="${esc(p.path)}" title="${esc(p.title)}\n${esc(p.url)}" aria-label="${esc(l.toUpperCase())} : ${on ? "en ligne" : "en retrait"}"><i></i><span>${on ? "En ligne" : "Retrait"}</span></button>` +
+      (isOnline(status, p) ? "" : `<button type="button" class="pvw" data-preview="${esc(p.path)}" title="Ouvrir la page telle qu'elle sera publiée, sans la mettre en ligne">Aperçu</button>`) + `</td>`;
   }).join("") + "</tr>";
 }
 function renderPages() {
@@ -561,8 +564,50 @@ async function liveRuns() {
   const el = $("#liveruns"); if (el) el.innerHTML = lines.join("<br>");
 }
 
+/* ------------------------------------------------------------ aperçu des pages en retrait */
+// Le site publié ne sert qu'une page d'attente à l'adresse d'une page en retrait : l'aperçu lit donc la page d'origine
+// dans les dépôts (public ; privé pour les pages en réserve et pour la version « architecte » des mentions légales),
+// et l'ouvre dans un nouvel onglet avec les styles et images du site (balise <base>), sans mesure d'audience,
+// sous un bandeau « Aperçu ». Rien n'est publié ni modifié.
+async function rawFile(repo, path) {
+  const r = await fetch(`${API}/repos/${OWNER}/${repo}/contents/${path.split("/").map(encodeURIComponent).join("/")}`,
+    {headers: {"Authorization": "Bearer " + token, "Accept": "application/vnd.github.raw", "X-GitHub-Api-Version": "2022-11-28"}});
+  if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
+  return r.text();
+}
+async function pageSource(p) {
+  if (p.reserve) return rawFile(ADMIN_REPO, "pages/" + p.path);
+  if (status && status.editor === "architecte" && sectionOf(p) === "legal")
+    try { return await rawFile(ADMIN_REPO, "editeur/" + p.path); } catch (e) { if (e.status !== 404) throw e; }
+  return rawFile(SITE_REPO, p.path);
+}
+function previewHtml(src, p) {
+  const dir = p.path.includes("/") ? p.path.slice(0, p.path.lastIndexOf("/") + 1) : "";
+  const label = `Aperçu · ${p.lang.toUpperCase()} · page en retrait : les visiteurs voient pour l'instant une page d'attente à cette adresse`;
+  const bar = `<div dir="ltr" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#1f2a30;color:#f6f3ee;font:500 13px/1.4 'Hanken Grotesk',system-ui,sans-serif;padding:10px 4vw;display:flex;gap:14px;align-items:center;box-shadow:0 -2px 12px rgba(0,0,0,.18)"><span style="flex:1">${esc(label)}</span><button type="button" onclick="window.close()" style="font:inherit;background:none;color:inherit;border:1px solid #a8977f;padding:5px 12px;cursor:pointer">Fermer l'aperçu</button></div>` +
+    `<div style="height:56px"></div><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.getAttribute("href").length<2)return;var t=document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth"});}});<\/script>`;
+  let h = src.replace(/<script\b[^>]*umami[^>]*>\s*<\/script>\s*/gi, "");
+  h = h.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="${location.origin}/${dir}">\n<meta name="robots" content="noindex, nofollow">`);
+  const i = h.toLowerCase().lastIndexOf("</body>");
+  h = i >= 0 ? h.slice(0, i) + bar + h.slice(i) : h + bar;
+  return h.replace(/<title>/i, "<title>Aperçu · ");
+}
+async function preview(path) {
+  const p = manifest.pages.find(x => x.path === path); if (!p) return;
+  const w = window.open("", "_blank"); // ouvert tout de suite, sinon bloqué comme fenêtre surgissante
+  if (!w) { alertMsg("Le navigateur a bloqué l'ouverture de l'aperçu : autorisez les fenêtres surgissantes pour ce site."); return; }
+  w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>Aperçu…</title><p style="font:15px system-ui,sans-serif;color:#6d6860;padding:40px">Chargement de l'aperçu de ${esc(p.path)}…</p>`);
+  try {
+    const html = previewHtml(await pageSource(p), p);
+    w.location.replace(URL.createObjectURL(new Blob([html], {type: "text/html;charset=utf-8"})));
+  } catch (e) {
+    w.document.body.innerHTML = `<p style="font:15px system-ui,sans-serif;color:#a2532f;padding:40px">Aperçu impossible (${esc(e.message)}) : page source introuvable dans les dépôts, ou clé d'accès sans droit de lecture.</p>`;
+  }
+}
+
 /* ------------------------------------------------------------ démarrage */
 document.addEventListener("click", e => {
+  const pv = e.target.closest("[data-preview]"); if (pv) { preview(pv.dataset.preview); return; }
   const t = e.target.closest(".tg"); if (t) { const p = manifest.pages.find(x => x.path === t.dataset.path); setOnline(draft, p, !isOnline(draft, p)); renderPages(); }
   const tab = e.target.closest("#tabs button"); if (tab) { show(tab.dataset.tab); if (tab.dataset.tab === "pages" && !status) loadPages(); if (tab.dataset.tab === "services" && !services) loadServices(); if (tab.dataset.tab === "legal" && !legal) loadLegal(); }
   const bk = e.target.closest("[data-bulk]"); if (bk) bulk(bk.dataset.bulk, bk.dataset.on === "1");
