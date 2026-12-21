@@ -206,6 +206,9 @@ a.chip:hover{background:#f3efe8}
   <div class="toolbar">
     <div><h1>Mentions légales</h1><div class="status" id="lstat"></div></div>
   </div>
+  <h2 style="margin-top:6px">Éditeur du site</h2>
+  <div class="card" id="edcard" style="max-width:760px;margin-bottom:8px"><div class="empty">Chargement…</div></div>
+  <h2>Assurance de responsabilité civile professionnelle</h2>
   <p class="sub">Assurance de responsabilité civile professionnelle de l'architecte. Les mentions légales doivent indiquer l'assureur, ses coordonnées et la couverture géographique du contrat (Code de la consommation, art. R. 111-2). Saisie ici, elle s'affiche à la publication dans les quatre langues du site. Tant que l'assureur, le n° de contrat ou la couverture manque, rien n'est affiché.</p>
   <div id="rcslot"></div>
   <form id="rcf" class="card" autocomplete="off">
@@ -453,7 +456,7 @@ function rcPreview() {
 }
 function rcSlotInfo() {
   const n = manifest && manifest.rc_pro_slots;
-  $("#rcslot").innerHTML = n ? "" : '<p class="preview none" style="margin-bottom:18px">Les mentions légales en ligne n\'ont pas encore d\'emplacement pour l\'assurance : l\'éditeur actuel du site est un particulier. La saisie est conservée et s\'affichera automatiquement quand l\'architecte deviendra éditeur du site.</p>';
+  $("#rcslot").innerHTML = n ? "" : '<p class="preview none" style="margin-bottom:18px">Les mentions légales en ligne n\'ont pas encore d\'emplacement pour l\'assurance : l\'éditeur actuel du site est un particulier. La saisie est conservée et s\'affichera automatiquement dès que les mentions légales seront publiées au nom de l\'architecte (ci-dessus).</p>';
 }
 async function loadLegal() {
   try { const f = await readFile(ADMIN_REPO, "legal.json"); legal = JSON.parse(f.text); legalSha = f.sha; }
@@ -464,7 +467,7 @@ async function loadLegal() {
   $("#rc_cov").value = known ? (rc.couverture || "") : "autre"; $("#rc_cov_txt").value = known ? "" : rc.couverture;
   $("#rc_clear").hidden = !rcComplete(rc);
   if (legal.updated) $("#rc_msg").textContent = "Dernière modification : " + new Date(legal.updated).toLocaleString("fr-FR", {dateStyle: "long", timeStyle: "short"});
-  rcSlotInfo(); rcPreview(); deployStatus(false, "#lstat");
+  renderEditor(); rcSlotInfo(); rcPreview(); deployStatus(false, "#lstat");
 }
 async function saveLegal(rc) {
   const btn = $("#rc_save"); btn.disabled = true; $("#rc_clear").disabled = true; $("#rc_msg").textContent = "Enregistrement…";
@@ -482,6 +485,36 @@ async function saveLegal(rc) {
     setTimeout(() => deployStatus(true, "#lstat"), 5000);
   } catch (e) { $("#rc_msg").innerHTML = `<b style="color:var(--off)">Enregistrement impossible : ${esc(e.message)}</b>`; }
   btn.disabled = false; $("#rc_clear").disabled = false;
+}
+
+/* ------------------------------------------------------------ mentions légales : éditeur du site */
+// status.json (dépôt privé) : "editor" = "particulier" (défaut) ou "architecte". En « architecte », l'assembleur
+// remplace les mentions légales publiques par la version conservée dans le dossier editeur/ du dépôt privé.
+let edArmed = false;
+function renderEditor() {
+  const el = $("#edcard"); if (!manifest) { el.innerHTML = '<div class="empty">Inventaire du site indisponible.</div>'; return; }
+  const cur = manifest.editor || "particulier", avail = manifest.editor_variant;
+  const label = cur === "architecte" ? "l'architecte, en son nom (identité, SIRET, inscription à l'Ordre, assurance)" : "un particulier (version actuelle, sans données professionnelles)";
+  let btn = "";
+  if (cur === "architecte") btn = `<button class="btn ghost" id="edbtn" data-to="particulier" type="button">${edArmed ? "Confirmer le retour à l'éditeur particulier" : "Revenir à l'éditeur particulier"}</button>`;
+  else if (avail) btn = `<button class="btn" id="edbtn" data-to="architecte" type="button">${edArmed ? "Confirmer : publier les mentions au nom de l'architecte" : "Publier les mentions légales au nom de l'architecte"}</button>`;
+  el.innerHTML = `<p class="status">Les mentions légales en ligne désignent comme éditeur <b>${label}</b>.</p>` +
+    (cur !== "architecte" && avail ? '<p class="note">La version au nom de l\'architecte est prête dans le dépôt privé, dans les quatre langues. Un clic la publie (une à deux minutes), un autre revient à la version actuelle. À faire en même temps que la mise en ligne de la page de l\'architecte (onglet Pages).</p>' : "") +
+    (cur !== "architecte" && !avail ? '<p class="note">Aucune version au nom de l\'architecte n\'est disponible dans le dépôt privé.</p>' : "") +
+    (btn ? `<div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">${btn}<span class="status" id="edmsg"></span></div>` : "");
+}
+async function setEditor(to) {
+  const b = $("#edbtn"); if (b) b.disabled = true;
+  try {
+    const f = await readFile(ADMIN_REPO, "status.json"), st = JSON.parse(f.text);
+    st.editor = to; st.updated = new Date().toISOString();
+    const res = await gh(`/repos/${OWNER}/${ADMIN_REPO}/contents/status.json`, {method: "PUT", body: JSON.stringify({message: `Gestion : éditeur du site = ${to}`, content: b64e(JSON.stringify(st, null, 1) + "\n"), sha: f.sha})});
+    if (status) { status.editor = to; draft.editor = to; statusSha = res.content.sha; }
+    await gh(`/repos/${OWNER}/${SITE_REPO}/actions/workflows/deploy.yml/dispatches`, {method: "POST", body: JSON.stringify({ref: "main"})});
+    manifest.editor = to; edArmed = false; renderEditor();
+    $("#edmsg").textContent = "Publication en cours (une à deux minutes). Rechargez la page ensuite pour voir l'état à jour.";
+    $("#lstat").innerHTML = "État : <b>publication en cours…</b>"; setTimeout(() => deployStatus(true, "#lstat"), 5000);
+  } catch (e) { edArmed = false; renderEditor(); $("#edmsg").innerHTML = `<b style="color:var(--off)">Changement impossible : ${esc(e.message)}</b>`; }
 }
 
 /* ------------------------------------------------------------ services */
@@ -549,6 +582,11 @@ $("#rcf").onsubmit = e => {
   if (!rcComplete(rc)) { $("#rc_msg").innerHTML = '<b style="color:var(--off)">Assureur, n° de contrat et couverture sont obligatoires.</b>'; return; }
   saveLegal(rc);
 };
+document.addEventListener("click", e => { // double clic de confirmation (pas de boîte de dialogue)
+  const b = e.target.closest("#edbtn"); if (!b) return;
+  if (!edArmed) { edArmed = true; renderEditor(); return; }
+  setEditor(b.dataset.to);
+});
 $("#rc_clear").onclick = () => { // double clic de confirmation (pas de boîte de dialogue)
   if (!clearArmed) { clearArmed = true; $("#rc_clear").textContent = "Confirmer le retrait"; return; }
   clearArmed = false; $("#rc_clear").textContent = "Retirer la mention";

@@ -12,6 +12,9 @@ Usage : python3 assemble.py <dépôt public> <dépôt privé> <dossier de sortie
 - Pages en retrait (dont toute page en réserve absente de reserve_online) : page d'attente en noindex,
   hors sitemap.xml et llms.txt, y compris après la levée du noindex du site (15/12/2026).
 - Tant que l'accueil est en noindex, force aussi noindex sur les pages en réserve mises en ligne.
+- Mentions légales, éditeur : si status.json porte "editor": "architecte", les pages du dossier editeur/ du
+  dépôt privé (mentions légales FR/EN/IT/AR au nom de l'architecte) remplacent les pages publiques de même
+  chemin ; sinon elles ne sont pas utilisées. Réglé depuis l'onglet Mentions légales de /gestion/.
 - Mentions légales : l'emplacement <p data-rcpro hidden></p> émis par le build est rempli avec l'assurance
   RC pro saisie dans l'espace de gestion (legal.json du dépôt privé), dans la langue de la page ; il est
   supprimé tant que l'assureur, le n° de contrat ou la couverture manque (jamais de texte provisoire).
@@ -183,6 +186,16 @@ def main(pub, vault, out):
     status_file = vault / "status.json"
     status = json.loads(status_file.read_text(encoding="utf-8")) if status_file.exists() else {}
     withdrawn = {p.lstrip("/") for p in status.get("withdrawn", [])}
+
+    # éditeur du site : version « architecte » des mentions légales, conservée dans le dépôt privé
+    editor = status.get("editor", "particulier")
+    ed_dir = vault / "editeur"
+    ed_files = [f for f in ed_dir.rglob("*.html")] if ed_dir.is_dir() else []
+    if editor == "architecte":
+        for f in ed_files:
+            dst = out / f.relative_to(ed_dir)
+            if dst.exists():  # ne remplace qu'une page publique existante
+                shutil.copy2(f, dst)
     # une page en réserve n'est en ligne que si elle figure dans reserve_online (sécurité par défaut)
     withdrawn |= reserve - {p.lstrip("/") for p in status.get("reserve_online", [])}
 
@@ -262,9 +275,9 @@ def main(pub, vault, out):
 
     (out / "gestion").mkdir(exist_ok=True)
     (out / "gestion" / "pages.json").write_text(json.dumps(
-        dict(site_noindex=site_noindex, rc_pro_slots=rc_slots, pages=inventory), ensure_ascii=False, indent=1), encoding="utf-8")
+        dict(site_noindex=site_noindex, editor=editor, editor_variant=bool(ed_files), rc_pro_slots=rc_slots, pages=inventory), ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(inventory)} pages, {len(reserve)} en réserve, {len(withdrawn)} en retrait, noindex={site_noindex}, "
-          f"emplacements RC pro={rc_slots} ({'rempli' if rc_text(legal.get('rc_pro'), 'fr') else 'vide'})")
+          f"éditeur={editor}{' (version architecte disponible)' if ed_files else ''}, emplacements RC pro={rc_slots} ({'rempli' if rc_text(legal.get('rc_pro'), 'fr') else 'vide'})")
 
 
 if __name__ == "__main__":
