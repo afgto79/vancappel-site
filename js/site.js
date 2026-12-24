@@ -1,6 +1,8 @@
 {
 const hd=document.getElementById('hd');
 if(hd){const on=()=>hd.classList.toggle('on',scrollY>8||hd.hasAttribute('data-solid'));addEventListener('scroll',on,{passive:true});on();}
+// mesure d'audience : un échec d'Umami ne doit jamais faire passer pour perdue une demande bien reçue
+const track=n=>{try{Promise.resolve(window.umami&&umami.track(n)).catch(()=>{})}catch(e){}};
 const f=document.getElementById('devis-form');
 if(f)f.addEventListener('submit',e=>{
  const ok=document.getElementById('ok');
@@ -10,7 +12,7 @@ if(f)f.addEventListener('submit',e=>{
  const btn=f.querySelector('button[type=submit]');btn.disabled=true;
  const show=(msg,good)=>{ok.hidden=false;ok.textContent=msg;ok.classList.toggle('err',!good)};
  fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
-  .then(r=>{if(!r.ok)throw r;show(f.dataset.sent,true);f.reset();if(window.umami)umami.track('Demande de devis envoyée')})
+  .then(r=>{if(!r.ok)throw r;show(f.dataset.sent,true);f.reset();track('Demande de devis envoyée')})
   .catch(()=>show(f.dataset.err,false))
   .finally(()=>{btn.disabled=false});
 });

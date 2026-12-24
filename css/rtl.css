@@ -36,3 +36,6 @@
 [dir=rtl] .cmp th,[dir=rtl] .cmp td{text-align:right}
 [dir=rtl] .cmp tbody th{padding-left:12px;padding-right:0}
 [dir=rtl] input[type=email],[dir=rtl] input[type=tel]{direction:ltr;text-align:right}
+
+/* opérations dirigées (page de l'architecte) : « 95 مليون يورو » est plus large que « 95 M€ » */
+@media(max-width:640px){[dir=rtl] .ref{grid-template-columns:minmax(0,1fr) max-content}}

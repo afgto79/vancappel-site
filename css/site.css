@@ -1,7 +1,7 @@
 /* van Cappel : blanc, ardoise, pierre ; Bodoni Moda + Hanken Grotesk */
 :root{color-scheme:light;
 --paper:#ffffff;--pierre:#efede8;--ink:#1b1f23;--mute:#5d646b;--line:#dcdfe1;
---ardoise:#25313b;--ardoise2:#1c262e;--zinc:#a9b2b9;--zl:#3a4853;--laiton:#a07a3c;--ivory:#f4f2ee}
+--ardoise:#25313b;--ardoise2:#1c262e;--zinc:#a9b2b9;--zl:#3a4853;--laiton:#a07a3c;--laiton-t:#85612f;--laiton-c:#c9a567;--ivory:#f4f2ee}
 :root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -176,7 +176,7 @@ textarea{min-height:96px;resize:vertical}
 .check input{min-height:auto;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--laiton)}
 .check a{color:var(--ivory)}
 #ok{color:var(--ivory)}
-#ok.err{color:var(--laiton)}
+#ok.err{color:var(--laiton-c)}
 .sendrow{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap}
 .sendrow p{margin:0;font-size:14px;color:var(--zinc)}
 
@@ -223,15 +223,25 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 @media(max-width:480px){.trust{grid-template-columns:minmax(0,1fr)}.trust li,.trust li+li{padding-left:0;border-left:0}}
 .diag{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
 @media(max-width:900px){.diag{grid-template-columns:minmax(0,1fr)}}
-.scroll{overflow-x:auto}
-.cmp{width:100%;border-collapse:collapse;font-size:16px;min-width:520px}
+/* laiton : --laiton pour les filets et grands titres ; texte courant : --laiton-t sur fond clair, --laiton-c sur ardoise (AA) */
+.cmp{width:100%;border-collapse:collapse;font-size:16px}
 .cmp th,.cmp td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.cmp thead th{font-weight:500;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+.cmp thead th,.cmp thead td{font-weight:500;font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
 .cmp tbody th{font-weight:300;padding-left:0}
 .cmp td{width:24%}
-.cmp td.no{color:#9aa1a7}
+.cmp td.no{color:#656f76}
 .cmp td.yes{color:var(--ink);font-weight:500}
-.cmp thead th:last-child{color:var(--laiton)}
+.cmp thead th:last-child{color:var(--laiton-t)}
+@media(max-width:600px){
+ .cmp,.cmp tbody,.cmp tr,.cmp th{display:block}
+ .cmp thead{display:none}
+ .cmp tr{padding:18px 0;border-top:1px solid var(--line)}.cmp tr:last-child{border-bottom:1px solid var(--line)}
+ .cmp tbody th{padding:0 0 10px;border:0;font-weight:400}
+ .cmp td{display:flex;justify-content:space-between;gap:20px;width:auto;padding:3px 0;border:0}
+ .cmp td::before{content:attr(data-l);font-weight:300;color:var(--mute)}
+ .cmp td.yes::before{font-weight:500;color:var(--laiton-t)}
+ .cmp td.yes{text-align:right}.cmp td::before{text-align:left}
+}
 .pro{background:#fff;padding:clamp(26px,3vw,44px)}
 .pro h3{font-size:26px;margin-bottom:14px}
 .pro p{color:var(--mute)}
@@ -269,7 +279,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .lang .menu a{display:block;min-height:0;padding:11px 20px;text-decoration:none;font:400 15px "Hanken Grotesk",sans-serif;letter-spacing:0;opacity:1;color:var(--ink);text-align:start}
 .lang .menu a[lang=ar]{font-family:"IBM Plex Sans Arabic","Hanken Grotesk",sans-serif}
 .lang .menu a:hover,.lang .menu a:focus-visible{background:var(--pierre);outline:0}
-.lang .menu a[aria-current]{text-decoration:none;color:var(--laiton)}
+.lang .menu a[aria-current]{text-decoration:none;color:var(--laiton-t)}
 @media(max-width:560px){.lang summary span{display:none}}
 
 /* page 404 (une seule page, 4 langues) */
@@ -293,24 +303,20 @@ header .wrap{gap:clamp(12px,2vw,28px)}
 .hero .acts .alt::after{content:"\2192";transition:transform .3s}
 .hero .acts .alt:hover{border-bottom-color:#fff}
 .hero .acts .alt:hover::after{transform:translateX(4px)}
-[dir=rtl] .hero .acts .alt::after{content:"\2190"}
-[dir=rtl] .hero .acts .alt:hover::after{transform:translateX(-4px)}
 nav a{white-space:nowrap}
 @media(max-width:1440px){nav{gap:22px}}
 @media(max-width:1279px){nav{display:none}.lang{margin-inline-start:auto}}
 .lang .menu hr{border:0;border-top:1px solid var(--line);margin:8px 0}
 .lang .menu a.mkt{font-size:13px;letter-spacing:.02em;color:var(--mute)}
-.lang .menu a.mkt small{font-size:10px;letter-spacing:.12em;margin-inline-start:6px;opacity:.7}
-.lang .menu a.mkt[aria-current]{color:var(--laiton)}
-/* hero : « Situations concrètes » en cartouche secondaire, plus discret que le bouton de devis */
-.hero .acts{flex-wrap:nowrap;gap:12px}
+.lang .menu a.mkt small{font-size:10px;letter-spacing:.12em;margin-inline-start:6px}
+.lang .menu a.mkt[aria-current]{color:var(--laiton-t)}
+/* hero : rapport type en cartouche secondaire, plus discret que le bouton de devis ; passe sous lui quand la place manque */
+.hero .acts{gap:12px}
 .hero .acts .alt{min-height:54px;padding:0 24px;border:1px solid rgba(255,255,255,.55);color:rgba(255,255,255,.92);font:400 15px "Hanken Grotesk",sans-serif;letter-spacing:.02em;justify-content:center;text-align:center;line-height:1.2;background:rgba(0,0,0,.12);transition:background .3s,border-color .3s,color .3s}
 .hero .acts .alt::after{content:none}
 .hero .acts .alt:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
-@media(max-width:560px){.hero .acts .btn.solid{flex:none}.hero .acts .alt{flex:1 1 0;min-width:0;padding:0 12px;font-size:14px}}
-.hero .acts .btn.solid{flex:none;white-space:nowrap}
-.hero .acts .alt{flex:0 1 auto;padding:0 20px}
-@media(max-width:560px){.hero .acts .alt{flex:1 1 0;padding:0 12px}}
+.hero .acts .btn.solid,.hero .acts .alt{flex:none;white-space:nowrap}
+@media(max-width:560px){.hero .acts .btn.solid,.hero .acts .alt{flex:1 1 auto}}
 
 /* lien vers le rapport type PDF */
 .pdf{margin:14px 0 0;font-size:15px}.pdf a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}.pdf a::after{content:" \2197"}.pdf span{display:block;font-size:13px;opacity:.7;margin-top:2px}
@@ -372,7 +378,7 @@ header#hd.on::before{opacity:0}
 .burger summary::after{content:none}
 .burger .menu{min-width:240px;max-height:calc(100vh - 90px);overflow:auto}
 .burger .menu a.sub{padding-inline-start:36px;color:var(--mute)}
-.burger .menu a[aria-current]{color:var(--laiton)}
+.burger .menu a[aria-current]{color:var(--laiton-t)}
 .burger .menu a[hidden]{display:none}
 @media(max-width:1279px){.lang.burger{display:block}}
 @media(max-width:560px){header#hd .wrap{gap:6px}.hcta{padding:0 12px}}
