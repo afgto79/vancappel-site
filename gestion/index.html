@@ -67,6 +67,7 @@ svg text{font:11px 'Hanken Grotesk';fill:var(--mute)}
 .tg span{min-width:46px;text-align:left}
 .pvw{display:block;margin:5px auto 0;border:0;background:none;padding:0;color:var(--mute);font:500 11.5px 'Hanken Grotesk';text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .pvw:hover{color:var(--ink)}
+a.pvw{width:max-content}
 .menus{display:grid;gap:10px}
 .menu{background:var(--card);border:1px solid var(--line);border-radius:2px}
 .menu>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;list-style:none;user-select:none}
@@ -127,7 +128,7 @@ a.chip:hover{background:#f3efe8}
 .preview{border-left:3px solid var(--stone);background:#f6f1e7;padding:10px 14px;font-size:14px;margin:4px 0 18px}
 .preview.none{border-color:var(--line);background:#fbf9f6;color:var(--mute)}
 .live b{font-weight:500}
-@media(max-width:700px){.svc dl{grid-template-columns:1fr}.chip{min-width:0;max-width:100%}.step+.step:before{padding:0 6px}header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}.menu>summary{flex-wrap:wrap;gap:4px 12px}.pages td.l{width:auto}.tg span{display:none}}
+@media(max-width:700px){header{position:static}.pvw{padding:6px 4px;margin-top:0}.svc dl{grid-template-columns:1fr}.chip{min-width:0;max-width:100%}.step+.step:before{padding:0 6px}header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}.menu>summary{flex-wrap:wrap;gap:4px 12px}.pages td.l{width:auto}.tg span{display:none}}
 </style>
 </head>
 <body>
@@ -191,7 +192,7 @@ a.chip:hover{background:#f3efe8}
     <button class="btn ghost" id="discard" disabled>Annuler</button>
     <button class="btn" id="publish" disabled>Publier les changements</button>
   </div>
-  <p class="sub">Une page « en retrait » est remplacée, à la même adresse, par une page d'attente dans sa langue, et retirée du plan du site et des liens de langue. Elle revient telle quelle quand vous la remettez en ligne ; le lien « Aperçu » sous une page en retrait l'ouvre dans un nouvel onglet telle qu'elle sera publiée, sans rien changer au site. Chaque publication prend une à deux minutes.</p>
+  <p class="sub">Une page « en retrait » est remplacée, à la même adresse, par une page d'attente dans sa langue, et retirée du plan du site et des liens de langue. Elle revient telle quelle quand vous la remettez en ligne. Sous chaque bouton, « Voir » ouvre la page en ligne et « Aperçu » ouvre une page en retrait telle qu'elle sera publiée, sans rien changer au site. Chaque publication prend une à deux minutes.</p>
   <div class="toolbar" style="margin-bottom:10px"><button class="btn ghost" id="openall" type="button">Tout déplier</button><button class="btn ghost" id="closeall" type="button">Tout replier</button></div>
   <div class="menus" id="menus"></div>
 </section>
@@ -371,7 +372,8 @@ function rowHtml({g, ref, hub}) {
     const p = g[l]; if (!p) return '<td class="l" style="color:var(--line)">—</td>';
     const on = isOnline(draft, p), chg = on !== isOnline(status, p);
     return `<td class="l"><button class="tg${on ? "" : " off"}${chg ? " chg" : ""}" data-path="${esc(p.path)}" title="${esc(p.title)}\n${esc(p.url)}" aria-label="${esc(l.toUpperCase())} : ${on ? "en ligne" : "en retrait"}"><i></i><span>${on ? "En ligne" : "Retrait"}</span></button>` +
-      (isOnline(status, p) ? "" : `<button type="button" class="pvw" data-preview="${esc(p.path)}" title="Ouvrir la page telle qu'elle sera publiée, sans la mettre en ligne">Aperçu</button>`) + `</td>`;
+      (isOnline(status, p) ? `<a class="pvw" href="${esc(p.url)}" target="_blank" rel="noopener" title="Ouvrir la page en ligne">Voir</a>`
+        : `<button type="button" class="pvw" data-preview="${esc(p.path)}" title="Ouvrir la page telle qu'elle sera publiée, sans la mettre en ligne">Aperçu</button>`) + `</td>`;
   }).join("") + "</tr>";
 }
 function renderPages() {
