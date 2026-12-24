@@ -356,3 +356,24 @@ header#hd.on::before{opacity:0}
 }
 [dir=rtl] .lang .menu{right:auto;left:0;inset-inline-end:0}
 
+/* hub « Dossiers » (build_dossiers.py) */
+.hub{margin-top:clamp(32px,5vw,64px)}
+.hub>section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px clamp(28px,6vw,96px);padding:clamp(36px,4.5vw,60px) 0;border-top:1px solid var(--line)}
+.hub h2{margin:0 0 14px}.hub h2 a{text-decoration:none;color:inherit}.hub h2 a:hover{text-decoration:underline}
+.hub p{margin:0 0 24px;color:var(--mute)}
+.hub ul{list-style:none;margin:0;padding:0}
+.hub li{border-bottom:1px solid var(--line)}
+.hub li a{display:block;padding:16px 0;text-decoration:none;color:inherit;font-size:18px;line-height:1.4}.hub li a:hover{text-decoration:underline}
+.tohub{margin-top:40px}
+.homehub h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media(max-width:860px){.hub>section{grid-template-columns:minmax(0,1fr)}}
+/* menu repliable (build.site_menu), affiché quand la barre de navigation est masquée */
+.lang.burger{display:none;margin:0!important}
+.burger summary::after{content:none}
+.burger .menu{min-width:240px;max-height:calc(100vh - 90px);overflow:auto}
+.burger .menu a.sub{padding-inline-start:36px;color:var(--mute)}
+.burger .menu a[aria-current]{color:var(--laiton)}
+.burger .menu a[hidden]{display:none}
+@media(max-width:1279px){.lang.burger{display:block}}
+@media(max-width:560px){header#hd .wrap{gap:6px}.hcta{padding:0 12px}}
+@media(max-width:380px){.mark b{font-size:16px;letter-spacing:.06em}}

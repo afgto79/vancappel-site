@@ -16,7 +16,6 @@ if(f)f.addEventListener('submit',e=>{
 });
 }
 {
-// sélecteur de langue : fermer le menu au clic extérieur ou avec Échap
-const L=document.querySelector('details.lang');
-if(L){document.addEventListener('click',e=>{if(L.open&&!L.contains(e.target))L.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&L.open){L.open=false;L.querySelector('summary').focus()}})}
+// sélecteur de langue et menu mobile : fermer au clic extérieur, au choix d'un lien ou avec Échap
+for(const L of document.querySelectorAll('details.lang')){L.querySelector('.menu').addEventListener('click',e=>{if(e.target.closest('a'))L.open=false});document.addEventListener('click',e=>{if(L.open&&!L.contains(e.target))L.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&L.open){L.open=false;L.querySelector('summary').focus()}})}
 }
