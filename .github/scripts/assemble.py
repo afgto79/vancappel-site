@@ -48,7 +48,8 @@ MAIL = "contact@vancappel.com"
 SECTIONS = ("principales", "situations", "articles", "reserve", "legal", "autres")
 # pages d'index d'une rubrique : affichées en tête de leur menu
 HUBS = re.compile(r"^(situations-concretes|en/precedents|it/situazioni-concrete|ar/cases"
-                  r"|reperes|en/guidance|it/guide|ar/guidance)\.html$")
+                  r"|reperes|en/guidance|it/guide|ar/guidance"
+                  r"|transformer|en/alterations|it/trasformare|ar/alterations)\.html$")
 
 
 def section_of(rel, text, reserve):
@@ -62,7 +63,7 @@ def section_of(rel, text, reserve):
         return "principales"
     if re.match(r"(situations-concretes|en/precedents|it/situazioni-concrete|ar/cases)\.html$", rel) or re.match(r"(cas|case|caso)-", name):
         return "situations"
-    if re.match(r"(reperes|en/guidance|it/guide|ar/guidance)\.html$", rel) or re.match(r"(repere|guide|guida)-", name):
+    if HUBS.match(rel) or re.match(r"(repere|guide|guida|transformer|alterations|trasformare)-", name):
         return "articles"
     if name in ("mentions-legales.html", "legal-notice.html", "note-legali.html"):
         return "legal"
