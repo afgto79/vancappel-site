@@ -106,7 +106,7 @@ body{{background:#f6f3ee;color:#1f2a30;font:300 17px/1.65 'Hanken Grotesk',syste
 header{{padding:28px 6vw;border-bottom:1px solid #e2dcd2}}
 .mark{{color:#1f2a30;text-decoration:none;display:inline-flex;flex-direction:column}}
 .mark b{{font:500 24px/1 'Bodoni Moda',serif;letter-spacing:.01em}}
-.mark small{{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7a7268;margin-top:6px}}
+.mark small{{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b6359;margin-top:6px}}
 main{{flex:1;display:flex;align-items:center;padding:8vh 6vw}}
 .box{{max-width:640px}}
 .rule{{width:56px;height:1px;background:#a8977f;margin-bottom:28px}}
@@ -115,7 +115,7 @@ p{{color:#4a555b;margin-bottom:34px}}
 p a{{color:#1f2a30}}
 .btn{{display:inline-block;border:1px solid #1f2a30;color:#1f2a30;padding:13px 26px;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase}}
 .btn:hover{{background:#1f2a30;color:#f6f3ee}}
-footer{{padding:22px 6vw;font-size:13px;color:#7a7268;border-top:1px solid #e2dcd2}}
+footer{{padding:22px 6vw;font-size:13px;color:#6b6359;border-top:1px solid #e2dcd2}}
 </style>
 </head>
 <body>
