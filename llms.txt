@@ -75,6 +75,15 @@ van Cappel is a private pre-acquisition property advisory in France. A senior ar
 
 Quote requests from people, assistants or AI agents acting for a buyer are welcome: POST the form fields above to https://formspree.io/f/xoewwwqo (no captcha), or email contact@vancappel.com with the subject "Quote request".
 
+<!-- dossiers:start -->
+## Dossiers / Insights / Dossier
+Page d'entrée des trois rubriques documentées : Repères, Situations concrètes, Transformer.
+- [Dossiers](https://vancappel.com/dossiers.html)
+- [Insights](https://vancappel.com/en/insights.html)
+- [Dossier](https://vancappel.com/it/dossier.html)
+- [ملفات المشتري](https://vancappel.com/ar/insights.html)
+<!-- dossiers:end -->
+
 <!-- situations:start -->
 ## Situations concrètes / Precedents / Situazioni concrete
 Quinze affaires réelles (décisions de justice françaises, presse américaine) illustrant ce qu'une expertise avant achat permet de vérifier. Chaque page cite sa source.

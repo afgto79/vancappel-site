@@ -47,7 +47,8 @@ MAIL = "contact@vancappel.com"
 # Rubriques de l'onglet Pages. Une page peut imposer la sienne par <meta name="vc-section" content="...">.
 SECTIONS = ("principales", "situations", "articles", "reserve", "legal", "autres")
 # pages d'index d'une rubrique : affichées en tête de leur menu
-HUBS = re.compile(r"^(situations-concretes|en/precedents|it/situazioni-concrete|ar/cases"
+HUBS = re.compile(r"^(dossiers|en/insights|it/dossier|ar/insights"
+                  r"|situations-concretes|en/precedents|it/situazioni-concrete|ar/cases"
                   r"|reperes|en/guidance|it/guide|ar/guidance"
                   r"|transformer|en/alterations|it/trasformare|ar/alterations)\.html$")
 
