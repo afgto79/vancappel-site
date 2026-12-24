@@ -383,3 +383,6 @@ header#hd.on::before{opacity:0}
 @media(max-width:1279px){.lang.burger{display:block}}
 @media(max-width:560px){header#hd .wrap{gap:6px}.hcta{padding:0 12px}}
 @media(max-width:380px){.mark b{font-size:16px;letter-spacing:.06em}}
+
+/* l'ombre de la fiche ne doit pas assombrir la légende placée dessous */
+#rapport .note,#rapport .pdf{position:relative}
