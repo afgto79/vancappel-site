@@ -33,7 +33,6 @@ h2{font:500 13px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;
 #login{max-width:460px;margin:9vh auto}
 #login label{display:block;font-size:13px;color:var(--mute);margin:18px 0 6px}
 #login input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);font:15px 'Hanken Grotesk';background:#fdfcfa}
-#login .row{display:flex;align-items:center;gap:8px;margin:14px 0 20px;font-size:14px}
 .err{color:var(--off);font-size:14px;margin-top:12px;min-height:1em}
 .help{font-size:13px;color:var(--mute);margin-top:18px;line-height:1.5}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
@@ -114,10 +113,21 @@ a.chip:hover{background:#f3efe8}
 .svc dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:13.5px}
 .svc dt{color:var(--mute);font-size:12px;letter-spacing:.04em;padding-top:1px}
 .svc ul{padding-left:18px;font-size:13.5px;margin:8px 0 0}
-.svc li{margin:2px 0}
+.svc li{margin:2px 0;overflow-wrap:anywhere}
 .svc .links{margin-top:12px}
 .svc .noel{margin-top:10px;font-size:13px;background:#f6f1e7;border-left:3px solid var(--stone);padding:7px 10px}
 .live{font-size:13px;margin-top:8px}
+.keys{grid-template-columns:minmax(0,1fr)}
+.keys .mbody{padding-top:14px;font-size:14.5px}
+.keys p,.keys ol,.keys .tw{max-width:820px;margin-bottom:12px}
+.keys ol,.help ol{padding-left:22px}
+.keys li{margin-bottom:8px}
+.keys .tw{overflow-x:auto}
+.keys td,.keys tbody th{vertical-align:top;min-width:130px}
+.keys tbody th{text-transform:none;letter-spacing:0;font-size:13px}
+.keys .noel{max-width:820px;font-size:13.5px;background:#f6f1e7;border-left:3px solid var(--stone);padding:8px 12px}
+.help summary{cursor:pointer;color:var(--ink)}
+.help ol,.help p{margin-top:8px}
 #rcf{max-width:760px}
 #rcf .fld{margin-bottom:16px}
 #rcf label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
@@ -128,7 +138,7 @@ a.chip:hover{background:#f3efe8}
 .preview{border-left:3px solid var(--stone);background:#f6f1e7;padding:10px 14px;font-size:14px;margin:4px 0 18px}
 .preview.none{border-color:var(--line);background:#fbf9f6;color:var(--mute)}
 .live b{font-weight:500}
-@media(max-width:700px){header{position:static}.pvw{padding:6px 4px;margin-top:0}.svc dl{grid-template-columns:1fr}.chip{min-width:0;max-width:100%}.step+.step:before{padding:0 6px}header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}.menu>summary{flex-wrap:wrap;gap:4px 12px}.pages td.l{width:auto}.tg span{display:none}}
+@media(max-width:700px){.keys .menu>summary{flex-wrap:nowrap}.keys td,.keys tbody th{min-width:0;overflow-wrap:anywhere}.keys tbody th{width:84px}header{position:static}.pvw{padding:6px 4px;margin-top:0}.svc dl{grid-template-columns:1fr}.chip{min-width:0;max-width:100%}.step+.step:before{padding:0 6px}header{flex-wrap:wrap}nav{margin-left:0}.pages td.t{max-width:180px}.menu>summary{flex-wrap:wrap;gap:4px 12px}.pages td.l{width:auto}.tg span{display:none}}
 </style>
 </head>
 <body>
@@ -142,17 +152,28 @@ a.chip:hover{background:#f3efe8}
 </header>
 
 <main>
+<p class="preview" id="keynote" hidden>La clé d'accès n'est plus conservée sur cet appareil : elle sera oubliée à la fermeture de cet onglet. Si vous ne l'avez pas enregistrée ailleurs, cliquez sur « Copier ma clé » et rangez-la dans un gestionnaire de mots de passe. Le remplacement des clés est expliqué dans l'onglet Services.</p>
 <section id="login" class="card" hidden>
   <h1>Connexion</h1>
   <p class="sub">Espace réservé à l'administrateur du site.</p>
   <form id="lf">
     <label for="key">Clé d'accès</label>
     <input id="key" type="password" autocomplete="current-password" required>
-    <div class="row"><input type="checkbox" id="remember" checked><label for="remember" style="margin:0;color:var(--ink)">Rester connecté sur cet appareil</label></div>
-    <button class="btn" type="submit">Se connecter</button>
+    <button class="btn" type="submit" style="margin-top:16px">Se connecter</button>
     <div class="err" id="lerr"></div>
   </form>
-  <p class="help">La clé d'accès est un jeton GitHub personnel du compte afgto79, limité aux dépôts du site. Elle ne quitte jamais ce navigateur, sauf vers GitHub. Sans elle, cette page n'affiche rien et ne peut rien modifier.</p>
+  <p class="help">La clé d'accès est un jeton GitHub personnel du compte afgto79, limité aux dépôts du site. Elle ne quitte jamais ce navigateur, sauf vers GitHub, et elle est oubliée à la fermeture de l'onglet : conservez-la dans un gestionnaire de mots de passe. Sans elle, cette page n'affiche rien et ne peut rien modifier.</p>
+  <details class="help"><summary>Clé perdue, expirée ou refusée ?</summary>
+    <p>Le site reste en ligne, seul l'accès à cette page est bloqué. Une clé perdue ne se récupère pas, elle se remplace :</p>
+    <ol>
+      <li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new?name=vancappel-gestion-N&amp;expires_in=90&amp;contents=write&amp;actions=write" target="_blank" rel="noopener">le formulaire de création de GitHub</a>, déjà rempli, et remplacez « N » par la date du jour.</li>
+      <li>Sous « Repository access », choisissez « Only select repositories », puis vancappel-site et vancappel-admin.</li>
+      <li>Vérifiez les droits : Contents et Actions en « Read and write », rien d'autre à part Metadata, ajouté d'office.</li>
+      <li>Cliquez sur « Generate token », copiez la clé, enregistrez-la et collez-la ci-dessus.</li>
+      <li>Supprimez l'ancienne clé dans <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">la liste des clés</a>. Si vous n'avez encore qu'une seule clé, attendez : elle sert peut-être aussi à la publication.</li>
+    </ol>
+    <p>Le mode d'emploi complet se trouve dans l'onglet Services, une fois connecté.</p>
+  </details>
 </section>
 
 <section id="stats" hidden>
@@ -237,7 +258,12 @@ const LANGS = ["fr", "en", "it", "ar"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = n => new Intl.NumberFormat("fr-FR").format(Math.round(n || 0));
-let token = localStorage.getItem("vc_key") || sessionStorage.getItem("vc_key");
+// La clé ne vit que dans le stockage de l'onglet : elle survit à un rechargement, pas à la fermeture.
+// Les versions précédentes la gardaient dans localStorage : on la déplace une fois, puis on l'efface de l'appareil.
+const oldKey = localStorage.getItem("vc_key");
+if (oldKey) { sessionStorage.setItem("vc_key", oldKey); sessionStorage.setItem("vc_keynote", "1"); localStorage.removeItem("vc_key"); }
+let token = sessionStorage.getItem("vc_key");
+function forgetKey() { sessionStorage.removeItem("vc_key"); sessionStorage.removeItem("vc_keynote"); token = null; }
 let status = null, statusSha = null, manifest = null, draft = null, stats = null, range = "7j";
 
 async function gh(path, opt = {}) {
@@ -251,15 +277,15 @@ async function readFile(repo, path) { const f = await gh(`/repos/${OWNER}/${repo
 
 function show(id) { for (const s of ["login", "stats", "pages", "services", "legal"]) $("#" + s).hidden = s !== id; document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id)); }
 
-async function login(key, remember) {
+async function login(key) {
   token = key;
-  const u = await gh("/user").catch(e => { throw new Error(e.status === 401 ? "Clé d'accès refusée par GitHub." : "Connexion impossible : " + e.message); });
+  const u = await gh("/user").catch(e => { throw new Error(e.status === 401 ? "Clé d'accès refusée par GitHub : elle est mal copiée, expirée ou révoquée." : "Connexion impossible : " + e.message); });
   if (u.login !== OWNER) throw new Error("Cette clé n'appartient pas au compte administrateur.");
   await gh(`/repos/${OWNER}/${ADMIN_REPO}`).catch(() => { throw new Error("Cette clé n'a pas accès au dépôt privé du site."); });
-  (remember ? localStorage : sessionStorage).setItem("vc_key", key);
+  sessionStorage.setItem("vc_key", key);
   $("#who").textContent = "Connecté : " + u.login;
 }
-function logout() { localStorage.removeItem("vc_key"); sessionStorage.removeItem("vc_key"); token = null; location.reload(); }
+function logout() { forgetKey(); location.reload(); }
 
 /* ------------------------------------------------------------ statistiques */
 function delta(cur, prev, inverse) {
@@ -549,7 +575,16 @@ function renderServices() {
     ${x.noel ? `<div class="noel"><b>À Noël :</b> ${esc(x.noel)}</div>` : ""}
     ${x.links && x.links.length ? `<div class="links">${x.links.map(l => `<a href="${url(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
   </article>`).join("")}</div>`).join("");
-  $("#svcbody").innerHTML = `<h2>Schéma des flux</h2>${legend}<div class="flows">${flows}</div>${cards}`;
+  // mode d'emploi des clés (services.json, « keys ») : rubriques repliables, chacune avec texte, tableau, étapes et liens
+  const tx = t => esc(t).replace(/« /g, "«\u00a0").replace(/ ([»:;?!])/g, "\u00a0$1");
+  const lk = l => `<a href="${url(l.u)}" target="_blank" rel="noopener">${tx(l.t)}</a>`;
+  const K = S.keys, guide = !K ? "" : `<h2 id="cles">${tx(K.title)}</h2><p class="sub">${tx(K.intro)}</p><div class="menus keys">${K.sections.map((c, i) => `<details class="menu"${i ? "" : " open"}><summary><span class="mt">${tx(c.t)}</span></summary><div class="mbody">
+    ${(c.text || []).map(t => `<p>${tx(t)}</p>`).join("")}
+    ${c.table ? `<div class="tw"><table><thead><tr>${c.table[0].map(x => `<th>${tx(x)}</th>`).join("")}</tr></thead><tbody>${c.table.slice(1).map(row => `<tr>${row.map((x, j) => j ? `<td>${tx(x)}</td>` : `<th scope="row">${tx(x)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
+    ${c.steps ? `<ol>${c.steps.map(st => `<li>${tx(st.t)}${st.link ? " " + lk(st.link) : ""}</li>`).join("")}</ol>` : ""}
+    ${c.warn ? `<div class="noel">${tx(c.warn)}</div>` : ""}
+  </div></details>`).join("")}</div>`;
+  $("#svcbody").innerHTML = `${guide}<h2>Schéma des flux</h2>${legend}<div class="flows">${flows}</div>${cards}`;
 }
 async function liveRuns() {
   const one = async (repo, wf, name) => {
@@ -598,6 +633,7 @@ async function preview(path) {
   const p = manifest.pages.find(x => x.path === path); if (!p) return;
   const w = window.open("", "_blank"); // ouvert tout de suite, sinon bloqué comme fenêtre surgissante
   if (!w) { alertMsg("Le navigateur a bloqué l'ouverture de l'aperçu : autorisez les fenêtres surgissantes pour ce site."); return; }
+  w.sessionStorage.removeItem("vc_key"); // un onglet ouvert par script reçoit une copie du stockage : l'aperçu n'a pas besoin de la clé
   w.document.write(`<!DOCTYPE html><meta charset="utf-8"><title>Aperçu…</title><p style="font:15px system-ui,sans-serif;color:#6d6860;padding:40px">Chargement de l'aperçu de ${esc(p.path)}…</p>`);
   try {
     const html = previewHtml(await pageSource(p), p);
@@ -645,10 +681,10 @@ $("#logout").onclick = logout;
 $("#copykey").onclick = async () => { try { await navigator.clipboard.writeText(token); $("#copykey").textContent = "Clé copiée"; } catch { $("#copykey").textContent = "Copie impossible"; } setTimeout(() => $("#copykey").textContent = "Copier ma clé", 2500); };
 $("#lf").onsubmit = async e => {
   e.preventDefault(); $("#lerr").textContent = "";
-  try { await login($("#key").value.trim(), $("#remember").checked); start(); } catch (err) { token = null; $("#lerr").textContent = err.message; }
+  try { await login($("#key").value.trim()); $("#key").value = ""; start(); } catch (err) { token = null; $("#lerr").textContent = err.message; }
 };
 async function start() {
-  $("#tabs").hidden = false; $("#logout").hidden = false; $("#copykey").hidden = false; show("stats");
+  $("#tabs").hidden = false; $("#logout").hidden = false; $("#copykey").hidden = false; $("#keynote").hidden = !sessionStorage.getItem("vc_keynote"); show("stats");
   manifest = await fetch("pages.json", {cache: "no-store"}).then(r => r.json()).catch(() => null);
   await loadStats();
   // filet de sécurité : la planification GitHub est irrégulière, on relance la collecte si les données ont plus de 6 h
@@ -656,7 +692,7 @@ async function start() {
 }
 (async () => {
   if (!token) return show("login");
-  try { await login(token, !!localStorage.getItem("vc_key")); start(); } catch (e) { localStorage.removeItem("vc_key"); sessionStorage.removeItem("vc_key"); token = null; show("login"); $("#lerr").textContent = e.message; }
+  try { await login(token); start(); } catch (e) { forgetKey(); show("login"); $("#lerr").textContent = e.message; }
 })();
 })();
 </script>
