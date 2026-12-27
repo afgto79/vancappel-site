@@ -147,3 +147,12 @@ Ce qu'une propriété en France permet de changer (piscine, extension, usage, mo
 - [Abords d'un monument : rénover, démolir, construire](https://vancappel.com/transformer-construire-renover-abords-monument-historique.html) · [EN](https://vancappel.com/en/alterations-building-near-a-listed-monument-france.html) · [IT](https://vancappel.com/it/trasformare-costruire-ristrutturare-vicino-a-un-monumento-storico.html) · [AR](https://vancappel.com/ar/alterations-near-a-listed-monument.html) : Un bien qui n'est pas protégé peut dépendre d'un monument voisin. Dans ses abords, l'accord de l'architecte des Bâtiments de France est nécessaire pour changer une façade, une toiture ou un jardin, et plus encore pour démolir. Sans cet accord, la mairie doit refuser. Le refus se conteste, mais selon une procédure particulière : à Megève, l'avoir manquée a coûté cinq ans à un projet.
 - [Villa du littoral : ce qu'on peut agrandir ou reconstruire](https://vancappel.com/transformer-villa-littoral-agrandir-reconstruire.html) · [EN](https://vancappel.com/en/alterations-extending-a-coastal-villa-in-france.html) · [IT](https://vancappel.com/it/trasformare-ampliare-una-villa-sul-mare-in-francia.html) · [AR](https://vancappel.com/ar/alterations-extending-a-coastal-villa.html) : Dans une commune littorale, trois questions fixent le potentiel d'une villa. Est-elle à moins de cent mètres du rivage ? Le quartier est-il réellement urbanisé ? Quelle taille avait-elle à l'origine, ou en janvier 1986 si elle est plus ancienne ? Hors d'un quartier urbanisé, les agrandissements déjà réalisés consomment la marge disponible. Une villa agrandie deux fois par ses propriétaires successifs peut n'avoir plus rien à offrir.
 <!-- transformer:end -->
+
+<!-- architecte:start -->
+## The architect
+L'architecte : Sébastien van Cappel de Prémont, architecte, directeur d'opérations immobilières indépendant depuis 2007 (Paris, Marseille, Ajaccio), conduit personnellement chaque expertise.
+- [Sébastien van Cappel de Prémont, architecte · van Cappel](https://vancappel.com/qui-sommes-nous.html)
+- [Sébastien van Cappel de Prémont, architect · van Cappel](https://vancappel.com/en/about-us.html)
+- [Sébastien van Cappel de Prémont, architetto · van Cappel](https://vancappel.com/it/chi-siamo.html)
+- [Sébastien van Cappel de Prémont، مهندس معماري | van Cappel](https://vancappel.com/ar/about.html)
+<!-- architecte:end -->
